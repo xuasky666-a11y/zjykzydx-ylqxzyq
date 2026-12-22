@@ -171,10 +171,10 @@
   /* 课程卡 li（Figma 组件 12001:183277）：image 固定 166 圆角 24；遮罩负 gap(-40) 叠压封面底部，圆角 20+白描边，二者叠接无缝 */
   #hero .li{width:166px;flex:none;display:flex;flex-direction:column;justify-content:flex-start;}
   #hero .li-img{width:166px;height:166px;flex:none;object-fit:fill;border-radius:24px;display:block;}
-  #hero .li-mask{margin-top:-40px;position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:8px;padding:20px 18px 24px;border-radius:20px;border:1px solid rgba(255,255,255,.6);
+  #hero .li-mask{margin-top:-40px;position:relative;z-index:1;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:20px 18px 24px;border-radius:20px;border:1px solid rgba(255,255,255,.6);
     background:linear-gradient(180deg,#DFEBF7 46%,#D9E3F7 100%);}
   #hero .li-mask .t{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:18px;line-height:1.2em;font-weight:500;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  #hero .li-mask .s{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6em;font-weight:400;color:#6C748B;}
+  #hero .li-mask .s{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6em;font-weight:400;color:#6C748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   /* 深色专业卡 */
   #hero .card-dark{width:800px;flex:none;height:340px;position:relative;display:flex;justify-content:space-between;overflow:hidden;
     border-radius:40px 0 40px 40px;background:linear-gradient(175deg,#222126 18%,#636D80 100%);
@@ -322,10 +322,10 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
           </div>
           <div class="cc-row" id="ccRow">
             <div class="cc-track" id="ccTrack">
-              <div class="li"><img class="li-img" src="../切图/hero/hero-course-1.png" alt=""><div class="li-mask"><span class="t">人体解剖生理学</span><span class="s">开课：医疗器械学院</span></div></div>
-              <div class="li"><img class="li-img" src="../切图/hero/hero-course-2.png" alt=""><div class="li-mask"><span class="t">智能医学仪器原理与设计</span><span class="s">开课：医疗器械工程教研室</span></div></div>
-              <div class="li"><img class="li-img" src="../切图/hero/hero-course-3.png" alt=""><div class="li-mask"><span class="t">医疗器械检测技术</span><span class="s">开课：医疗器械工程教研室</span></div></div>
-              <div class="li"><img class="li-img" src="../切图/hero/hero-course-4.png" alt=""><div class="li-mask"><span class="t">机械设计与制造</span><span class="s">开课：医疗器械学院</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-1.png" alt=""><div class="li-mask"><span class="t">人体解剖生理学</span><span class="s">讲师：张文杰</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-2.png" alt=""><div class="li-mask"><span class="t">智能医学仪器原理与设计</span><span class="s">讲师：张文杰</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-3.png" alt=""><div class="li-mask"><span class="t">医疗器械检测技术</span><span class="s">讲师：张文杰</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-4.png" alt=""><div class="li-mask"><span class="t">机械设计与制造</span><span class="s">讲师：张文杰</span></div></div>
             </div>
           </div>
         </div>
