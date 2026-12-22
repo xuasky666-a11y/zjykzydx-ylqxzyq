@@ -203,7 +203,8 @@
   .mhead .mtab:hover{color:#0075FA;}
   .mhead .mtab.on{background:radial-gradient(circle at 50% 100%,rgba(78,87,102,.9) 0%,rgba(26,36,51,.9) 100%),linear-gradient(17deg,#0075FA 0%,#1AAFFF 100%);
     color:#FFF;font-size:17px;font-weight:900;text-shadow:0 .6px 2px rgba(0,0,0,.1);}
-  .mhead .mtab.on img{width:16px;height:16px;}
+  .mhead .mtab img{display:none;width:16px;height:16px;}
+  .mhead .mtab.on img{display:block;width:16px;height:16px;}
   .mhead .mmore{flex:none;display:flex;align-items:center;gap:4px;padding:16px 20px;border-radius:40px;background:rgba(255,255,255,.9);
     font-family:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;font-size:17px;line-height:1.2em;font-weight:400;color:#474C59;text-decoration:none;transition:background .2s ease,color .2s ease;}
   .mhead .mmore:hover{background:#FFF;color:#0075FA;}
@@ -478,7 +479,7 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
       var s='<span class="mt"><img src="../切图/hero/mhead-icon.svg" alt=""><h3>'+c.t+'</h3></span>';
       if(c.tabs){
         s+='<span class="mswitch"><span class="mtabs">'+c.tabs.map(function(t,i){
-          return '<button type="button" class="mtab'+(i===0?' on':'')+'">'+(i===0?'<img src="../切图/hero/mhead-tab-icon.svg" alt="">':'')+t+'</button>';
+          return '<button type="button" class="mtab'+(i===0?' on':'')+'"><img src="../切图/hero/mhead-tab-icon.svg" alt="">'+t+'</button>';
         }).join('')+'</span></span>';
       }else{s+='<span class="mswitch"></span>';}
       s+='<a class="mmore" href="'+c.more+'"><span>查看更多</span><img src="../切图/hero/mhead-arrow.svg" alt=""></a>';
