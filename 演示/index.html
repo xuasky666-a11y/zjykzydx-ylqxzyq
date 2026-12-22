@@ -337,17 +337,16 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
   <section id="m-links" style="display:none;top:0;height:0;"></section>
 
   <!-- 模块：大标题全代码（含切换项）+ 新设计内容切图；标题→内容卡间距 40；JS 装配与纵向排布 -->
-  <section id="m-gaikuang" data-mod="gaikuang"></section>
+  <!-- 模块集合与顺序誊自 Figma 首页 12001:184229（10 模块：无党建思政中心/专业群概况；职教出海实例大标题=实践基地） -->
   <section id="m-zhuanye" data-mod="zhuanye"></section>
   <section id="m-kecheng" data-mod="kecheng"></section>
-  <section id="m-dangjian" data-mod="dangjian"></section>
-  <section id="m-zhanting" data-mod="zhanting"></section>
   <section id="m-shuzi" data-mod="shuzi"></section>
   <section id="m-xuni" data-mod="xuni"></section>
+  <section id="m-chuhai" data-mod="chuhai"></section>
+  <section id="m-zhanting" data-mod="zhanting"></section>
   <section id="m-shizi" data-mod="shizi"></section>
   <section id="m-shixun" data-mod="shixun"></section>
   <section id="m-xiaoqi" data-mod="xiaoqi"></section>
-  <section id="m-chuhai" data-mod="chuhai"></section>
   <section id="m-ai" data-mod="ai"></section>
 
   <!-- 14 底部 -->
@@ -454,17 +453,15 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
   (function(){
     var GAP=40, MGAP=80, FIRST=1010;
     var MODS=[
-      {id:'m-gaikuang',t:'专业群概况',more:'pages/zhuanye.html',legacy:{src:'../切图/专业群概况.webp?v=20261125s',w:1728,h:859,left:96,crop:83}},
       {id:'m-zhuanye',t:'专业建设',tabs:['医疗器械工程技术专业','新材料与应用技术专业','康复工程技术专业','医疗器械经营与服务专业'],more:'pages/zhuanye.html',img:{src:'../切图/modules/mod-zhuanye.png',w:1808,h:808,left:56}},
       {id:'m-kecheng',t:'课程建设',tabs:['全部课程','专业基础课','专业核心课','专业选修课'],more:'pages/kecheng.html',img:{src:'../切图/modules/mod-kecheng.png',w:1808,h:495,left:56}},
-      {id:'m-dangjian',t:'党建思政中心',more:'pages/dangjian.html',dangjian:true},
-      {id:'m-zhanting',t:'虚拟展厅',more:'pages/xuni.html',img:{src:'../切图/modules/mod-zhanting.png',w:1808,h:880,left:56}},
       {id:'m-shuzi',t:'数字教材',more:'pages/shuzi.html',img:{src:'../切图/modules/mod-shuzi.png',w:1820,h:560,left:50}},
       {id:'m-xuni',t:'虚拟仿真',more:'pages/xuni.html',img:{src:'../切图/modules/mod-xuni.png',w:1808,h:858,left:56}},
+      {id:'m-chuhai',t:'实践基地',more:'pages/chuhai.html',img:{src:'../切图/modules/mod-chuhai.png',w:1808,h:706,left:56}},
+      {id:'m-zhanting',t:'虚拟展厅',more:'pages/xuni.html',img:{src:'../切图/modules/mod-zhanting.png',w:1808,h:880,left:56}},
       {id:'m-shizi',t:'教师档案袋',more:'pages/dangan.html',img:{src:'../切图/modules/mod-shizi.png',w:1808,h:790,left:56}},
       {id:'m-shixun',t:'虚拟教研室',more:'pages/dangan.html',img:{src:'../切图/modules/mod-shixun.png',w:1808,h:656,left:56}},
       {id:'m-xiaoqi',t:'校企合作',more:'pages/xiaoqi.html',img:{src:'../切图/modules/mod-xiaoqi.png',w:1820,h:600,left:50}},
-      {id:'m-chuhai',t:'职教出海',more:'pages/chuhai.html',img:{src:'../切图/modules/mod-chuhai.png',w:1808,h:706,left:56}},
       {id:'m-ai',t:'AI能力中心',more:'pages/ai-agent.html',img:{src:'../切图/modules/mod-ai.png',w:1820,h:650,left:50}}
     ];
     function headEl(c){
@@ -497,28 +494,8 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
       var hh=head.offsetHeight;
       var ct=hh+GAP;
       var secH;
-      if(c.dangjian){
-        sec.appendChild(imgEl('../切图/dangjian-container.webp?v=20261125s',120,ct,1680,694,'border-radius:30px;box-shadow:0 8px 24px rgba(49,46,153,.04);'));
-        [['dangjian-card-1',159],['dangjian-card-2',702.3],['dangjian-card-3',1245.7]].forEach(function(cd){
-          sec.appendChild(imgEl('../切图/'+cd[0]+'.webp?v=20261124f',cd[1],ct+39,515.5,142));
-        });
-        [['四习鸣理',160],['产业链+ 校企党建',703.3],['鹿鸣风华',1126.7]].forEach(function(hz){
-          var a=document.createElement('a');a.href='pages/dangjian.html';a.setAttribute('aria-label',hz[0]);
-          a.style.cssText='position:absolute;left:'+hz[1]+'px;top:'+(ct+40)+'px;width:513.3px;height:141px;border-radius:16px;cursor:pointer;';
-          sec.appendChild(a);
-        });
-        secH=ct+694;
-      }else if(c.legacy){
-        var L=c.legacy;
-        var wrap=document.createElement('div');
-        wrap.style.cssText='position:absolute;overflow:hidden;left:'+L.left+'px;top:'+ct+'px;width:'+L.w+'px;height:'+(L.h-L.crop)+'px;';
-        wrap.appendChild(imgEl(L.src,0,-L.crop,L.w,L.h));
-        sec.appendChild(wrap);
-        secH=ct+(L.h-L.crop);
-      }else{
-        sec.appendChild(imgEl(c.img.src,c.img.left,ct,c.img.w,c.img.h));
-        secH=ct+c.img.h;
-      }
+      sec.appendChild(imgEl(c.img.src,c.img.left,ct,c.img.w,c.img.h));
+      secH=ct+c.img.h;
       sec.style.height=secH+'px';
       heights.push(secH);
     });
@@ -572,20 +549,24 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     try {
       var mod = await import('../dna-particles/engine.js');
+      var store = await import('../dna-particles/store.js');
+      var cfg = store.load();   // 读取预览台调好并持久化的配置（刷新/新开仍保持）
       var helix = mod.createDNAHelix(host, {
         assetBase:'../dna-particles/assets/',
-        palette:'orig',           // 与 Spline 原场景同色（品红/青蓝线性真值）
+        palette:cfg.palette, baseAlpha:cfg.baseAlpha,
         fit:'height', fitHeight:0.92, worldHeight:100,  // 竖直垂直画面，留边距不裁切
-        autoRotate:!reduce && !staticMode,   // 模型绕自身中心 Y 轴自转；相机锁定正面不可调视角
-        orbit:false, zoomWheel:false, pointer:true, forceMode:'repel', force:1,
-        quality:1,                // 与 Spline/独立页同粒子量
+        autoRotate:cfg.rot && !reduce && !staticMode,   // 模型绕自身中心 Y 轴自转；相机锁定正面不可调视角
+        speed:cfg.speed, density:cfg.density, size:cfg.size, glow:cfg.glow, ambient:cfg.ambient,
+        orbit:false, zoomWheel:false, pointer:true, forceMode:cfg.attract?'attract':'repel', force:cfg.force,
+        zoom:cfg.zoom, quality:1,
         // 对齐设计图：canvas 整体右旋 40° + 放大 1.65× + 平移，使螺旋中心/尺寸/倾角与 hero-illustration 一致
         canvasTransform:'translate(40px, 79.5px) rotate(40deg) scale(1.65)',
-        ambient:0.5,
-        overrides:{ base:{alpha:0.9} },  // 浅底上提高骨架不透明度，保持 Spline 品红/青蓝饱和度
         staticFrame:staticMode, pauseOffscreen:!staticMode,
       });
       await helix.ready;
+      helix.applyConfig(cfg);
+      // 预览台实时联动：只读订阅，前台不回写避免回环
+      store.subscribe(function(c){ helix.applyConfig(c); });
       helix.resize();
       hero.classList.add('has-live');
       window.__heroDNA = helix;
