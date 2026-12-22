@@ -38,7 +38,7 @@ const SYSTEM_DEFS = [
 const VERT = `
 uniform float uTime,uLife,uSize,uSizeVar,uSpeed,uNoise,uGravity,uPx,uDensity,uOpacity,uMouseF,uMouseR,uRot,uGrad,uSizeEase,uEase,uSpin;
 uniform mat3 uTilt;
-uniform vec3 uMouse,uColA,uColB;
+uniform vec3 uMouse,uColA,uColB,uAxis,uPivot;
 attribute vec3 aNrm; attribute vec4 aRand;
 varying float vAlpha,vRot; varying vec3 vColor;
 float easeA(float t){
@@ -55,11 +55,13 @@ float easeS(float t){
 void main(){
   float age = mod(uTime + aRand.x*uLife, uLife);
   float t = age/uLife;
-  // 绕自身中轴（local Y）自转，再施加固定倾斜 → 旋转轴始终为 DNA 正中心
+  // 绕任意轴 uAxis、以 uPivot 为轴心自转（Rodrigues），再施加固定屏幕倾斜
   float cs = cos(uSpin), sn = sin(uSpin);
-  vec3 sp = vec3(cs*position.x + sn*position.z, position.y, -sn*position.x + cs*position.z);
+  vec3 q = position - uPivot;
+  vec3 sp = uPivot + q*cs + cross(uAxis,q)*sn + uAxis*dot(uAxis,q)*(1.0-cs);
   vec3 p = uTilt * sp;
-  vec3 nrm = uTilt * aNrm;
+  vec3 nr = aNrm*cs + cross(uAxis,aNrm)*sn + uAxis*dot(uAxis,aNrm)*(1.0-cs);
+  vec3 nrm = uTilt * nr;
   p += nrm * uSpeed * (1.0-exp(-age*1.4));
   p += uNoise * vec3(
     sin(uTime*0.7 + aRand.y*40.0 + p.y*0.35),
@@ -113,18 +115,20 @@ export function createDNAHelix(container, opts={}){
     assetBase:'assets/', palette:'orig', autoRotate:true, speed:ROT_RAD,
     orbit:false, zoomWheel:false, pointer:true, forceMode:'repel', force:1,
     density:1, size:1, glow:1, ambient:1, zoom:1, quality:1,
-    fit:'ref800', fitHeight:0.92, worldHeight:96, pixelRatioCap:2,
-    overrides:{}, staticFrame:false, pauseOffscreen:true, tilt:null,
+    fit:'ref800', fitHeight:0.92, worldHeight:112, pixelRatioCap:2,
+    overrides:{}, staticFrame:false, pauseOffscreen:true, tilt:null, tiltAngle:-0.44,
   }, opts);
 
   const state = { rot:o.autoRotate, speed:o.speed, force:o.force, forceMode:o.forceMode,
     density:o.density, size:o.size, glow:o.glow, ambient:o.ambient, zoom:o.zoom, zoomTarget:o.zoom,
-    palette:o.palette, seed:7, spin:0 };
+    palette:o.palette, seed:7, spin:0,
+    spinAxis:[0,1,0], spinSign:1, pivotMode:'centroid', pivotCustom:[0,0,0] };
 
-  // 固定倾斜（Spline 发射器世界朝向）；自转绕 local Y 中轴，倾斜恒定不随旋转改变
+  // 资产已把螺旋中轴对齐到 local Y 并居中；自转绕 Y = 绕 DNA 正中心中轴。
+  // uTilt 为固定屏幕倾斜（默认 -25°，顶部右倾），不随自转改变。
   const TILT = new THREE.Matrix3();
   if(o.tilt) TILT.set(...o.tilt);
-  else TILT.set(0.39082,-0.31204,0.86596, 0.63807,0.7699,-0.01055, -0.66341,0.55667,0.5);
+  else { const a=o.tiltAngle, c=Math.cos(a), s=Math.sin(a); TILT.set(c,-s,0, s,c,0, 0,0,1); }
 
   const defs = SYSTEM_DEFS.map(d=>{
     const c = Object.assign({}, d);
@@ -222,6 +226,7 @@ export function createDNAHelix(container, opts={}){
           uRot:{value:def.rot?1:0}, uGrad:{value:def.grad?1:0},
           uEase:{value:def.ease}, uSizeEase:{value:def.sizeEase},
           uSpin:{value:0}, uTilt:{value:TILT},
+          uAxis:{value:new THREE.Vector3(0,1,0)}, uPivot:{value:new THREE.Vector3()},
           uColA:{value:new THREE.Color()}, uColB:{value:new THREE.Color()},
           uMap:{value:TEX[def.tex]||TEX.sharp}, uGlow:{value:1},
         };
@@ -238,7 +243,44 @@ export function createDNAHelix(container, opts={}){
         sys.geo.attributes.aRand.array.set(rand); sys.geo.attributes.aRand.needsUpdate = true;
       }
     }
-    applyPalette(); applyParams();
+    applyPalette(); applyParams(); applyMotion();
+  }
+
+  // 质心 / 包围盒中心（local 资产空间），供轴心选择
+  const centroid = new THREE.Vector3(), bboxCenter = new THREE.Vector3();
+  function computePivots(){
+    const n = worldPos.length/3;
+    let sx=0,sy=0,sz=0, mn=[1e9,1e9,1e9], mx=[-1e9,-1e9,-1e9];
+    for(let i=0;i<n;i++){
+      const x=worldPos[i*3], y=worldPos[i*3+1], z=worldPos[i*3+2];
+      sx+=x; sy+=y; sz+=z;
+      if(x<mn[0])mn[0]=x; if(x>mx[0])mx[0]=x;
+      if(y<mn[1])mn[1]=y; if(y>mx[1])mx[1]=y;
+      if(z<mn[2])mn[2]=z; if(z>mx[2])mx[2]=z;
+    }
+    centroid.set(sx/n, sy/n, sz/n);
+    bboxCenter.set((mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2);
+  }
+  const TILT_INV = TILT.clone().invert();
+  const _pv = new THREE.Vector3();
+  function pivotVector(){
+    switch(state.pivotMode){
+      case 'centroid': return centroid;
+      case 'bbox': return bboxCenter;
+      case 'origin': return _pv.set(0,0,0);
+      case 'custom': return _pv.set(state.pivotCustom[0],state.pivotCustom[1],state.pivotCustom[2]);
+      case 'view': return _pv.copy(controls.target).applyMatrix3(TILT_INV);
+    }
+    return centroid;
+  }
+  function applyMotion(){
+    const a = state.spinAxis;
+    const l = Math.hypot(a[0],a[1],a[2]) || 1;
+    const pv = pivotVector();
+    for(const s of systems){
+      s.uni.uAxis.value.set(a[0]/l, a[1]/l, a[2]/l);
+      s.uni.uPivot.value.copy(pv);
+    }
   }
 
   // 指针力场（容器坐标 → NDC，兼容外层 transform 缩放）
@@ -277,8 +319,9 @@ export function createDNAHelix(container, opts={}){
     const t = clock.elapsedTime;
     state.zoom += (state.zoomTarget-state.zoom)*(1-Math.exp(-8*dt));
     resize();
-    if(state.rot) state.spin += state.speed*dt; // 绕中轴自转
+    if(state.rot) state.spin += state.speed*dt*state.spinSign; // 绕所选轴自转
     controls.update(dt);
+    if(state.pivotMode==='view') applyMotion(); // 画面中心轴心随相机目标实时换算
     mouseNow.lerp(mouseTarget, 1-Math.exp(-2.5*dt));
     mouseOnNow += (mouseOn-mouseOnNow)*(1-Math.exp(-4*dt));
     const sign = state.forceMode==='attract' ? -1 : 1;
@@ -312,6 +355,7 @@ export function createDNAHelix(container, opts={}){
     ]);
     worldPos = new Float32Array(pb); worldNrm = new Float32Array(nb);
     dna.colorSpace = THREE.SRGBColorSpace; TEX.dna = dna;
+    computePivots();
     resize(); buildSystems(); resize();
     if(o.staticFrame){ renderOnce(); }
     else if(visible){ start(); }
@@ -329,10 +373,22 @@ export function createDNAHelix(container, opts={}){
     setAmbient(v){ state.ambient=v; applyParams(); if(o.staticFrame) renderOnce(); },
     setSpeed(v){ state.speed=v; },
     setAutoRotate(b){ state.rot=b; },
+    setSpinAxis(a){ state.spinAxis = Array.isArray(a)? a.slice() : ({x:[1,0,0],y:[0,1,0],z:[0,0,1]})[a] || [0,1,0]; applyMotion(); if(o.staticFrame) renderOnce(); },
+    setSpinSign(s){ state.spinSign = s<0?-1:1; },
+    setPivot(mode, custom){ state.pivotMode=mode; if(custom) state.pivotCustom=custom.slice(); applyMotion(); if(o.staticFrame) renderOnce(); },
+    get pivots(){ return { centroid: centroid.toArray(), bbox: bboxCenter.toArray() }; },
+    setCameraAngles(azDeg, polarDeg){
+      const r = camera.position.distanceTo(controls.target) || 1000;
+      const sp = new THREE.Spherical(r, THREE.MathUtils.degToRad(THREE.MathUtils.clamp(polarDeg,1,179)), THREE.MathUtils.degToRad(azDeg));
+      camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sp));
+      controls.update();
+      if(o.staticFrame) renderOnce();
+    },
+    getCameraAngles(){ return { az: THREE.MathUtils.radToDeg(controls.getAzimuthalAngle()), polar: THREE.MathUtils.radToDeg(controls.getPolarAngle()) }; },
     setForce(v){ state.force=v; },
     setForceMode(m){ state.forceMode=m; },
     setZoom(v){ state.zoomTarget=v; },
-    reset(){ camera.position.set(0,0,1000); controls.target.set(0,0,0); state.zoomTarget=1; controls.update(); },
+    reset(){ camera.position.set(0,0,1000); controls.target.set(0,0,0); state.zoomTarget=1; controls.update(); if(o.staticFrame) renderOnce(); },
     reseed(){ state.seed=(Math.random()*1e6)|0; buildSystems(); if(o.staticFrame) renderOnce(); },
     resize(){ lastW=0; resize(); },
     exportPNG(bg){

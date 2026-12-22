@@ -203,7 +203,7 @@ try {
   helix = createDNAHelix(stage, {
     assetBase:'assets/', palette:'orig',
     orbit:true, zoomWheel:true, pointer:true, forceMode:'repel',
-    autoRotate:!reduced, fit:'ref800', pauseOffscreen:false,
+    autoRotate:!reduced, fit:'height', fitHeight:0.92, worldHeight:112, pauseOffscreen:false,
   });
 } catch(e){ fail('当前环境不支持 WebGL，无法渲染粒子场景。'); throw e; }
 window.__dbg = helix;
@@ -237,8 +237,13 @@ $('bShot').addEventListener('click', ()=>{
   const url = helix.exportPNG('#1D1D1A');
   const a = document.createElement('a'); a.href=url; a.download='dna-particles.png'; a.click();
 });
-// 窄屏时把螺旋抬到控制台上方
-function mobileOffset(){ helix.controls.target.y = innerWidth<760 ? -14 : 0; }
+// 窄屏时缩小并上移螺旋，使其完整落在控制台上方
+function mobileOffset(){
+  var m = innerWidth<760;
+  helix.controls.target.y = m ? -36 : 0;
+  helix.setZoom(m ? 0.6 : 1);
+  ui.rZoom.value = m ? 0.6 : 1; syncOut();
+}
 addEventListener('resize', mobileOffset);
 syncOut();
 

@@ -78,39 +78,58 @@
   #hero .cta-vdiv{width:1px;height:24px;background:rgba(0,0,0,.3);}
   #hero .logo-small{width:228.08px;height:48px;}
 
-  /* 首屏左：主干学科浮卡 P1/P2（卡面代码 + 照片/连线切图） */
+  /* 首屏左：专业群构成节点浮卡 P1-P4（3 职业本科 + 1 高职专科）；圆形 Icon 点击展开/收起，配图严格 containment 于卡内 */
   #hero .pgroup{position:absolute;}
   #hero .p1-group{left:63.19px;top:107.05px;width:292.87px;height:125px;}
   #hero .p2-group{left:539.71px;top:273.44px;width:262.44px;height:151.56px;}
-  #hero .pcard{position:absolute;width:189px;height:125px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;
-    border:1.6px solid #FFF;border-radius:24px;}
-  #hero .p1-group .pcard{left:0;top:0;background:#E1E4F5;}
-  #hero .p2-group .pcard{left:73.44px;top:0;background:#DCEBFA;}
-  #hero .pphoto{position:absolute;z-index:0;pointer-events:none;}
-  #hero .p1-group .pphoto{left:91.41px;top:31.87px;width:157.55px;height:157.55px;}
-  #hero .p2-group .pp-a{position:absolute;left:120.19px;top:25.67px;width:114.77px;height:114.77px;z-index:0;}
-  #hero .p2-group .pp-b{position:absolute;left:73.13px;top:41.75px;width:116px;height:136.57px;object-fit:fill;z-index:0;}
-  #hero .phead{display:flex;align-items:center;gap:8px;position:relative;z-index:1;}
-  #hero .phead span{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:22px;line-height:1.2em;font-weight:900;color:#333;}
-  #hero .pname{display:flex;flex-direction:column;gap:4px;position:relative;z-index:1;}
-  #hero .pname .cn{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:16px;line-height:1.2em;font-weight:900;color:#30A0EF;}
-  #hero .pname .en{font-family:"Inter","PingFang SC",sans-serif;font-size:12px;line-height:1.2em;font-weight:400;color:#666;}
+  #hero .p3-group{left:520px;top:20px;width:262.44px;height:151.56px;}
+  #hero .p4-group{left:60px;top:330px;width:292.87px;height:125px;}
+  /* 卡面：overflow hidden 保证配图不溢出；收起=淡出+缩放不占交互 */
+  #hero .pcard{position:absolute;left:0;top:0;width:210px;height:125px;display:flex;overflow:hidden;
+    border:1.6px solid #FFF;border-radius:24px;text-decoration:none;cursor:pointer;
+    opacity:0;transform:scale(.92) translateY(6px);pointer-events:none;
+    transition:opacity .35s ease,transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease;}
+  #hero .pgroup.open .pcard{opacity:1;transform:none;pointer-events:auto;}
+  #hero .pcard:hover{box-shadow:0 10px 26px rgba(30,60,120,.14);}
+  #hero .p1-group .pcard{background:#E1E4F5;}
+  #hero .p2-group .pcard{left:73.44px;background:#DCEBFA;}
+  #hero .p3-group .pcard{left:73.44px;background:#E0F0FA;}
+  #hero .p4-group .pcard{background:#EAE6F9;}
+  #hero .ptext{flex:1;min-width:0;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1;}
+  #hero .pimg{width:50px;flex:none;align-self:stretch;object-fit:cover;pointer-events:none;}
+  #hero .pimg.contain{object-fit:contain;padding:4px;}
+  #hero .phead{display:flex;align-items:center;gap:6px;}
+  #hero .phead span{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:18px;line-height:1.2em;font-weight:900;color:#333;white-space:nowrap;}
+  #hero .pname{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  #hero .pname .cn{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:14px;line-height:1.25em;font-weight:900;color:#30A0EF;}
+  #hero .pname .en{font-family:"Inter","PingFang SC",sans-serif;font-size:10px;line-height:1.3em;font-weight:400;color:#666;}
+  /* 连线 + 节点 Icon：白=收起 / 黑=展开 */
   #hero .pconn{position:absolute;}
-  #hero .p1-conn{left:182.11px;top:25.67px;width:110.77px;height:63.24px;}
+  #hero .p1-conn{left:210px;top:25.67px;width:110.77px;height:63.24px;}
   #hero .p2-conn{left:0;top:80.81px;width:79.44px;height:70.75px;}
-  #hero .pconn .line{position:absolute;}
-  #hero .p1-conn .line{left:6px;top:6px;width:73.49px;height:24.74px;}
-  #hero .p2-conn .line{left:27.49px;top:6px;width:47.65px;height:37.33px;}
-  #hero .pconn .pill{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:35px;}
-  #hero .p1-conn .pill{left:68.77px;top:21.24px;padding:10.5px;background:linear-gradient(135deg,#222126 38%,#44424D 86%);}
-  #hero .p1-conn .pill img{width:21px;height:21px;}
-  #hero .p2-conn .pill{left:0;top:30.75px;padding:10px;border-radius:33.33px;background:#FFF;}
-  #hero .p2-conn .pill img{width:20px;height:20px;}
-  #hero .pconn .dotw{position:absolute;width:12px;height:12px;border-radius:50%;background:#FFF;}
-  #hero .p1-conn .dotw{left:0;top:0;}
-  #hero .p2-conn .dotw{left:67.44px;top:0;}
-  #hero .chat-chip{position:absolute;left:737.14px;top:116.05px;padding:7.5px;border-radius:25px;background:#FFF;opacity:.8;}
+  #hero .p3-conn{left:-79.44px;top:44.81px;width:79.44px;height:70.75px;}
+  #hero .p4-conn{left:210px;top:25.67px;width:110.77px;height:63.24px;}
+  #hero .pconn .line{position:absolute;opacity:0;transition:opacity .3s ease;}
+  #hero .pgroup.open .pconn .line{opacity:1;}
+  #hero .p1-conn .line,#hero .p4-conn .line{left:6px;top:6px;width:73.49px;height:24.74px;}
+  #hero .p2-conn .line,#hero .p3-conn .line{left:27.49px;top:6px;width:47.65px;height:37.33px;}
+  #hero .pconn .pill{position:absolute;display:flex;align-items:center;justify-content:center;border:0;border-radius:35px;cursor:pointer;
+    background:#FFF;box-shadow:0 4px 14px rgba(30,60,120,.12);transition:background .25s ease,transform .15s ease,box-shadow .25s ease;}
+  #hero .pconn .pill:hover{transform:scale(1.08);}
+  #hero .pconn .pill:active{transform:scale(.96);}
+  #hero .pconn .pill:focus-visible{outline:2px solid rgba(0,117,250,.6);outline-offset:2px;}
+  #hero .pconn .pill img{width:21px;height:21px;transition:filter .25s ease;}
+  #hero .pgroup.open .pconn .pill{background:linear-gradient(135deg,#222126 38%,#44424D 86%);}
+  #hero .pgroup.open .pconn .pill img{filter:invert(1);}
+  #hero .p1-conn .pill,#hero .p4-conn .pill{left:68.77px;top:21.24px;padding:10.5px;}
+  #hero .p2-conn .pill,#hero .p3-conn .pill{left:0;top:30.75px;padding:10px;border-radius:33.33px;}
+  #hero .pconn .dotw{position:absolute;width:12px;height:12px;border-radius:50%;background:#FFF;opacity:0;transition:opacity .3s ease;}
+  #hero .pgroup.open .pconn .dotw{opacity:1;}
+  #hero .p1-conn .dotw,#hero .p4-conn .dotw{left:0;top:0;}
+  #hero .p2-conn .dotw,#hero .p3-conn .dotw{left:67.44px;top:0;}
+  #hero .chat-chip{position:absolute;left:760px;top:180px;padding:7.5px;border-radius:25px;background:#FFF;opacity:.8;}
   #hero .chat-chip img{width:15px;height:15px;}
+  @media (prefers-reduced-motion:reduce){#hero .pcard,#hero .pconn .pill,#hero .pconn .line,#hero .pconn .dotw{transition:none;}}
 
   /* 首屏底部三卡 */
   #hero .hero-bottom{position:relative;display:flex;align-items:center;gap:24px;padding:0 0 40px 80px;}
@@ -210,30 +229,61 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
         <div class="hero-left">
           <div class="dna-live" id="dnaLive" aria-hidden="true"></div>
           <img class="hero-illus" src="../切图/hero/hero-illustration.png" alt="">
-          <div class="pgroup p1-group">
-            <div class="pcard">
-              <img class="pphoto" src="../切图/hero/hero-p1-mol.png" alt="">
-              <div class="phead"><span>主干学科</span><span>P1</span></div>
-              <div class="pname"><span class="cn">医疗器械工程技术</span><span class="en">Clinical Medicine</span></div>
-            </div>
-            <div class="pconn p1-conn">
+          <div class="pgroup p1-group open">
+            <a class="pcard" href="pages/zhuanye.html#zy-1" aria-label="核心专业 医疗器械工程技术">
+              <span class="ptext">
+                <span class="phead"><span>核心专业</span><span>P1</span></span>
+                <span class="pname"><span class="cn">医疗器械工程技术</span><span class="en">Medical Device Engineering Technology</span></span>
+              </span>
+              <img class="pimg contain" src="../切图/hero/hero-p1-mol.png" alt="">
+            </a>
+            <span class="pconn p1-conn">
               <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
-              <span class="pill"><img src="../切图/hero/icon-anchor.svg" alt=""></span>
+              <button class="pill" type="button" aria-expanded="true" aria-label="展开/收起 医疗器械工程技术 专业卡片"><img src="../切图/hero/icon-anchor.svg" alt=""></button>
               <span class="dotw"></span>
-            </div>
+            </span>
           </div>
           <div class="pgroup p2-group">
-            <div class="pcard">
-              <img class="pp-a" src="../切图/hero/hero-p2-a.png" alt="">
-              <img class="pp-b" src="../切图/hero/hero-p2-b.png" alt="">
-              <div class="phead"><span>主干学科</span><span>P2</span></div>
-              <div class="pname"><span class="cn">临床医学</span><span class="en">Clinical Medicine</span></div>
-            </div>
-            <div class="pconn p2-conn">
+            <a class="pcard" href="pages/zhuanye.html#zy-2" aria-label="组成专业 新材料与应用技术">
+              <span class="ptext">
+                <span class="phead"><span>组成专业</span><span>P2</span></span>
+                <span class="pname"><span class="cn">新材料与应用技术</span><span class="en">New Materials &amp; Application Technology</span></span>
+              </span>
+              <img class="pimg" src="../切图/hero/hero-p2-b.png" alt="">
+            </a>
+            <span class="pconn p2-conn">
               <img class="line" src="../切图/hero/hero-p2-line.svg" alt="">
-              <span class="pill"><img src="../切图/hero/icon-graph.svg" alt=""></span>
+              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 新材料与应用技术 专业卡片"><img src="../切图/hero/icon-graph.svg" alt=""></button>
               <span class="dotw"></span>
-            </div>
+            </span>
+          </div>
+          <div class="pgroup p3-group">
+            <a class="pcard" href="pages/zhuanye.html#zy-3" aria-label="组成专业 康复工程技术">
+              <span class="ptext">
+                <span class="phead"><span>组成专业</span><span>P3</span></span>
+                <span class="pname"><span class="cn">康复工程技术</span><span class="en">Rehabilitation Engineering Technology</span></span>
+              </span>
+              <img class="pimg" src="../切图/hero/hero-course-3.png" alt="">
+            </a>
+            <span class="pconn p3-conn">
+              <img class="line" src="../切图/hero/hero-p2-line.svg" alt="">
+              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 康复工程技术 专业卡片"><img src="../切图/hero/icon-book.svg" alt=""></button>
+              <span class="dotw"></span>
+            </span>
+          </div>
+          <div class="pgroup p4-group">
+            <a class="pcard" href="pages/zhuanye.html#zy-4" aria-label="组成专业 医疗器械经营与服务（高职专科）">
+              <span class="ptext">
+                <span class="phead"><span>组成专业</span><span>P4</span></span>
+                <span class="pname"><span class="cn">医疗器械经营与服务</span><span class="en">Medical Device Operation &amp; Services</span></span>
+              </span>
+              <img class="pimg" src="../切图/hero/hero-course-2.png" alt="">
+            </a>
+            <span class="pconn p4-conn">
+              <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
+              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 医疗器械经营与服务 专业卡片"><img src="../切图/hero/icon-class.svg" alt=""></button>
+              <span class="dotw"></span>
+            </span>
           </div>
           <span class="chat-chip"><img src="../切图/hero/icon-chat.svg" alt=""></span>
         </div>
@@ -400,6 +450,18 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
   [].slice.call(document.querySelectorAll('#hero [data-href]')).forEach(function(b){
     b.addEventListener('click',function(){location.href=b.getAttribute('data-href');});
   });
+
+  // ===== 专业群构成节点：圆形 Icon 点击展开/收起对应专业卡（白=收起 / 黑=展开），卡片本身可点击跳转 =====
+  (function(){
+    document.addEventListener('click',function(e){
+      var pill=e.target.closest('#hero .pconn .pill');
+      if(!pill){return;}
+      var g=pill.closest('.pgroup');
+      if(!g){return;}
+      var open=g.classList.toggle('open');
+      pill.setAttribute('aria-expanded',open?'true':'false');
+    });
+  })();
 
   // ===== 专业群数据数字滚动（复用 UIkit useRollNumber 口径：IO .3 + rAF 1.4s easeOutCubic + 每6s重滚 + 离屏停） =====
   (function(){
@@ -576,10 +638,11 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
       var helix = mod.createDNAHelix(host, {
         assetBase:'../dna-particles/assets/',
         palette:'orig',           // 与 Spline 原场景同色（品红/青蓝线性真值）
-        fit:'height', fitHeight:0.92, worldHeight:96,  // 留边距，顶部/底部不裁切
+        fit:'height', fitHeight:0.92, worldHeight:112,  // 留边距，顶部/底部不裁切
         autoRotate:!reduce && !staticMode,   // 绕 DNA 自身中轴自转（含固定倾斜）
         orbit:false, zoomWheel:false, pointer:true, forceMode:'repel', force:1,
         quality:1,                // 与 Spline/独立页同粒子量
+        overrides:{ base:{alpha:0.9} },  // 浅底上提高骨架不透明度，保持 Spline 品红/青蓝饱和度
         staticFrame:staticMode, pauseOffscreen:!staticMode,
       });
       await helix.ready;
