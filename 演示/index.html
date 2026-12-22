@@ -55,8 +55,9 @@
   #hero .hero-row{display:flex;align-items:stretch;gap:20px;padding:0 40px;flex:1;min-height:0;}
   #hero .hero-left{position:relative;width:820px;flex:none;overflow:hidden;}
   #hero .hero-illus{left:-140.63px;top:-274.26px;width:1137.99px;height:1138.46px;z-index:0;transition:opacity .8s ease;}
-  /* 实时 DNA 粒子螺旋（透明底，自动旋转 + 指针斥力）；加载成功后淡出静态插画 */
-  #hero .dna-live{position:absolute;inset:0;z-index:1;pointer-events:auto;}
+  /* 实时 DNA 粒子螺旋（透明底，自动旋转 + 指针斥力）；加载成功后淡出静态插画。
+     层挂在 #hero 全高左区（而非 490px 的 hero-left），放大缩放时以首屏高度为裁切边界，避免切顶/切底 */
+  #hero .dna-live{position:absolute;left:0;top:0;width:1100px;height:970px;z-index:0;pointer-events:auto;}
   #hero .dna-live canvas{display:block;width:100%;height:100%;}
   #hero.has-live .hero-illus{opacity:0;}
   #hero .pgroup,#hero .chat-chip{z-index:2;}
@@ -231,10 +232,10 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
   <!-- 1 首屏 0,0,1920,970（Figma 12001:184397 代码 1:1 还原） -->
   <section id="hero" style="top:0;height:970px;">
     <img class="bg-layer" src="../切图/hero/hero-bg-layer.svg" alt="">
+    <div class="dna-live" id="dnaLive" aria-hidden="true"></div>
     <div class="hero-main">
       <div class="hero-row">
         <div class="hero-left">
-          <div class="dna-live" id="dnaLive" aria-hidden="true"></div>
           <img class="hero-illus" src="../切图/hero/hero-illustration.png" alt="">
           <div class="pgroup p1-group open">
             <a class="pcard" href="pages/zhuanye.html#zy-1" aria-label="核心专业 医疗器械工程技术">
@@ -563,15 +564,15 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
       var helix = mod.createDNAHelix(host, {
         assetBase:'../dna-particles/assets/',
         palette:cfg.palette, baseAlpha:cfg.baseAlpha,
-        fit:'height', fitHeight:0.92, worldHeight:100,  // 竖直垂直画面，留边距不裁切
+        fit:'height', fitHeight:0.92, worldHeight:230,  // 预留最大缩放余量：zoom 2.4× 仍完整不裁切
         autoRotate:cfg.rot && !reduce && !staticMode,   // 模型绕自身中心 Y 轴自转；相机锁定正面不可调视角
         speed:cfg.speed, density:cfg.density, size:cfg.size, glow:cfg.glow, ambient:cfg.ambient,
         orbit:false, zoomWheel:false, pointer:true, forceMode:cfg.attract?'attract':'repel', force:cfg.force,
         zoom:cfg.zoom, quality:1,
-        // 对齐设计图倾角(右旋40°)但整体收进左栏不裁切：scale≈1.03 + 居中偏左
-        canvasTransform:'translate(-10px, 0px) rotate(40deg) scale(1.03)',
-        // 浮粒收在左栏内，避免边缘出现被裁切的散点
-        overrides:{ ambDots:{sphere:26}, ambHelix:{sphere:24}, ambSquig:{sphere:30} },
+        // 右旋 40° 对齐设计图倾角；中心上移到浮卡行，默认缩放下整条螺旋落在底部三卡之上
+        canvasTransform:'translate(-90px, -160px) rotate(40deg)',
+        // 浮粒散布半径收敛在首屏左区内，最大缩放时也不出现被裁切的散点
+        overrides:{ ambDots:{sphere:44}, ambHelix:{sphere:40}, ambSquig:{sphere:48} },
         staticFrame:staticMode, pauseOffscreen:!staticMode,
       });
       await helix.ready;
