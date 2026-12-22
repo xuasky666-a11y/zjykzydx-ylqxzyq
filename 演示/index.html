@@ -54,7 +54,12 @@
   #hero .hero-main{position:absolute;left:0;top:100px;width:1920px;height:870px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;}
   #hero .hero-row{display:flex;align-items:stretch;gap:20px;padding:0 40px;flex:1;min-height:0;}
   #hero .hero-left{position:relative;width:820px;flex:none;overflow:hidden;}
-  #hero .hero-illus{left:-140.63px;top:-274.26px;width:1137.99px;height:1138.46px;}
+  #hero .hero-illus{left:-140.63px;top:-274.26px;width:1137.99px;height:1138.46px;z-index:0;transition:opacity .8s ease;}
+  /* 实时 DNA 粒子螺旋（透明底，自动旋转 + 指针斥力）；加载成功后淡出静态插画 */
+  #hero .dna-live{position:absolute;inset:0;z-index:1;pointer-events:auto;}
+  #hero .dna-live canvas{display:block;width:100%;height:100%;}
+  #hero.has-live .hero-illus{opacity:0;}
+  #hero .pgroup,#hero .chat-chip{z-index:2;}
   #hero .hero-right{width:1000px;flex:none;display:flex;flex-direction:column;justify-content:space-between;padding:50px 40px 80px;}
   #hero .hero-titles{display:flex;flex-direction:column;gap:30px;}
   #hero .bigtitle{display:flex;flex-direction:column;gap:16px;}
@@ -182,6 +187,7 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
     <div class="hero-main">
       <div class="hero-row">
         <div class="hero-left">
+          <div class="dna-live" id="dnaLive" aria-hidden="true"></div>
           <img class="hero-illus" src="../切图/hero/hero-illustration.png" alt="">
           <div class="pgroup p1-group">
             <div class="pcard">
@@ -451,6 +457,45 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
       var hit=t.closest('a[href^="pages/"]')||t.closest('[data-href^="pages/"]');
       if(hit){e.preventDefault();e.stopPropagation();ping();}
     },true);
+  })();
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+  // ===== 首屏左上：实时 DNA 粒子螺旋（透明底 / 自动旋转 / 指针斥力） =====
+  // 复用 dna-particles/engine.js 共享引擎；加载失败时保留静态插画兜底。
+  (async function(){
+    var host = document.getElementById('dnaLive');
+    var hero = document.getElementById('hero');
+    if(!host || !hero){ return; }
+    var staticMode = document.documentElement.classList.contains('static');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      var mod = await import('../dna-particles/engine.js');
+      var helix = mod.createDNAHelix(host, {
+        assetBase:'../dna-particles/assets/',
+        palette:'hero',
+        fit:'height', fitHeight:1.0, worldHeight:92,
+        autoRotate:!reduce && !staticMode,
+        orbit:false, zoomWheel:false, pointer:true, forceMode:'repel', force:1,
+        quality:0.8, ambient:0.5,
+        overrides:{ base:{alpha:0.95}, ambDots:{alpha:0.3}, ambHelix:{alpha:0.5}, ambSquig:{alpha:0.25} },
+        staticFrame:staticMode, pauseOffscreen:!staticMode,
+      });
+      await helix.ready;
+      helix.controls.target.x = 20; // 略偏左，落在首屏左上区域
+      helix.controls.target.y = -4;
+      helix.resize();
+      hero.classList.add('has-live');
+      window.__heroDNA = helix;
+    } catch(e){
+      // WebGL/资源不可用：静态插画继续展示，不影响首屏
+      if(host){ host.remove(); }
+    }
   })();
 </script>
 </body>

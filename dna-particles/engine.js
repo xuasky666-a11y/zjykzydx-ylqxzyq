@@ -2,8 +2,8 @@
    真值提取自 Spline 场景：正交相机、自动旋转 ≈0.2094 rad/s、20° 倾斜、
    发射器世界矩阵烘焙、线性空间颜色、面积加权表面采样、指针斥力/吸力场。
    透明背景（alpha），可嵌入任意容器。 */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const BASE_ZOOM = 7.3305562, REF_PX = 800, ROT_RAD = 0.20944;
 
@@ -232,7 +232,7 @@ export function createDNAHelix(container, opts={}){
 
   // 指针力场（容器坐标 → NDC，兼容外层 transform 缩放）
   const mouseTarget = new THREE.Vector3(9999,9999,9999);
-  const mouseNow = new THREE.Vector3(9999,9999,9999);
+  const mouseNow = new THREE.Vector3(0,0,0);
   let mouseOn=0, mouseOnNow=0;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3();
   function onMove(e){
@@ -242,7 +242,10 @@ export function createDNAHelix(container, opts={}){
     ndc.set((e.clientX-r.left)/r.width*2-1, -((e.clientY-r.top)/r.height)*2+1);
     ray.setFromCamera(ndc, camera);
     camera.getWorldDirection(plane.normal); plane.constant = 0;
-    if(ray.ray.intersectPlane(plane, hit)){ mouseTarget.copy(hit); mouseOn = 1; }
+    if(ray.ray.intersectPlane(plane, hit)){
+      if(!mouseOn) mouseNow.copy(hit); // 首次激活直接吸附到指针，避免从远处插值
+      mouseTarget.copy(hit); mouseOn = 1;
+    }
   }
   function onLeave(){ mouseOn = 0; }
   function onWheel(e){
