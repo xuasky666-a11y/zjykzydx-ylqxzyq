@@ -1,9 +1,9 @@
 /* ===== 共享顶部导航（规格誊自 Figma 医疗器械首屏 12001:184397 头部 12001:183148） =====
    浅色单态：透明渐变 scrim + 灰底胶囊菜单 + 白选中 pill + 浅灰用户胶囊。固定顶部，与舞台同比例缩放。 */
-@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-55-Regular.woff2") format("woff2");font-weight:400;font-display:swap;}
-@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-65-Medium.woff2") format("woff2");font-weight:500;font-display:swap;}
-@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-85-Bold.woff2") format("woff2");font-weight:700;font-display:swap;}
-@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-900-Heavy.woff2") format("woff2");font-weight:900;font-display:swap;}
+@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-55-Regular.woff2?v=20261222c") format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-65-Medium.woff2?v=20261222c") format("woff2");font-weight:500;font-display:swap;}
+@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-85-Bold.woff2?v=20261222c") format("woff2");font-weight:700;font-display:swap;}
+@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-900-Heavy.woff2?v=20261222c") format("woff2");font-weight:900;font-display:swap;}
 
 /* 固定头部：1920 设计坐标，高 100，padding 12 100，顶部黑蓝 8% 渐变 scrim */
 .hdr-wrap{position:fixed;top:0;left:50%;width:1920px;z-index:90;transform-origin:top center;}
