@@ -216,6 +216,22 @@
   .wip-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
   .wip-toast .wip-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#0075FA;}
   @media (prefers-reduced-motion:reduce){.wip-toast{transition:none;}#hero .cta-dark{transition:none;}}
+
+  /* 粒子调参台入口：固定右下玻璃胶囊，新标签打开预览台（实时联动前台）；验收模式隐藏 */
+  .dna-launch{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:8px;
+    height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.7);
+    background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.78));
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    box-shadow:0 8px 24px rgba(20,40,80,.18);
+    font-family:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;font-size:13px;font-weight:700;color:#237DFA;
+    text-decoration:none;transition:transform .18s ease,box-shadow .18s ease;}
+  .dna-launch:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(20,40,80,.24);}
+  .dna-launch:active{transform:scale(.97);}
+  .dna-launch:focus-visible{outline:2px solid #237DFA;outline-offset:2px;}
+  .dna-launch svg{width:16px;height:16px;flex:none;}
+  .dna-launch i{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#FF338B,#30CEFC);box-shadow:0 0 8px rgba(255,51,139,.5);}
+  html.static .dna-launch{display:none;}
+  @media (max-width:760px){.dna-launch{right:12px;bottom:12px;height:36px;font-size:12px;}}
 </style>
 <script>/* ?static=1 验收模式开关 */
 if(location.search.indexOf('static')>=0){document.documentElement.classList.add('static');}</script>
@@ -360,6 +376,11 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
   </section>
 
 </div></div>
+
+<a class="dna-launch" id="dnaLaunch" href="../dna-particles/index.html" target="_blank" rel="noopener" title="打开粒子调参台（改动实时联动前台）">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.4" stroke="#237DFA" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="#237DFA" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <span>粒子调参台</span><i></i>
+</a>
 
 <script>window.NAV_CONFIG={base:'',mode:'home'};</script>
 <script src="assets/nav.js"></script>

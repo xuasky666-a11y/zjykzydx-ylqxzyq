@@ -106,6 +106,7 @@
   .btns button:active{transform:scale(.96);}
   .btns button.primary{grid-column:1/-1;background:linear-gradient(92deg,rgba(255,51,139,.9),rgba(48,206,252,.9));border:0;color:#101010;}
   .btns button.primary:hover{filter:brightness(1.1);}
+  .btns button.home{grid-column:1/-1;}
   .btns button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
 
   #hints{position:fixed;left:28px;bottom:24px;z-index:5;display:flex;gap:8px;pointer-events:none;}
@@ -235,6 +236,7 @@
         <button id="bReset" type="button">重置视角</button>
         <button id="bSeed" type="button">随机种子</button>
         <button id="bShot" type="button" class="primary">导出当前画面 PNG</button>
+        <button id="bHome" type="button" class="home">返回前台首页</button>
       </div>
     </div>
   </div>
@@ -338,6 +340,7 @@ ui.selBg.addEventListener('change', ()=>{ applyBg(ui.selBg.value); push({bg:ui.s
 ui.swSync.addEventListener('change', ()=>{ syncOn=ui.swSync.checked; save({sync:syncOn}); syncLabel(); });
 $('bReset').addEventListener('click', ()=>{ helix.reset(); ui.rZoom.value=1; push({zoom:1}); syncOut(); });
 $('bSeed').addEventListener('click', ()=>{ helix.reseed(); });
+$('bHome').addEventListener('click', ()=>{ location.href = '../演示/index.html'; });
 $('bShot').addEventListener('click', ()=>{
   const mode = ui.selBg.value;
   const url = helix.exportPNG(mode==='dark' ? '#1D1D1A' : mode==='home' ? '#DDE1E6' : null);
