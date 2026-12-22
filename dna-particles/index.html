@@ -109,6 +109,14 @@
   .btns button.home{grid-column:1/-1;}
   .saveinfo{margin:-2px 0 4px;font-size:10.5px;line-height:1.6;color:var(--ink-3);letter-spacing:.02em;}
   .saveinfo b{color:var(--cyan);font-weight:600;font-variant-numeric:tabular-nums;}
+  .crow{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .crow label{flex:1;font-size:12px;color:var(--ink-2);}
+  .crow input[type=color]{width:30px;height:26px;flex:none;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--ctl);cursor:pointer;}
+  .crow input[type=color]::-webkit-color-swatch-wrapper{padding:2px;}
+  .crow input[type=color]::-webkit-color-swatch{border:none;border-radius:4px;}
+  .crow input[type=text]{width:80px;flex:none;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--ctl);
+    color:var(--cyan);font-size:11px;font-family:ui-monospace,Menlo,monospace;padding:0 6px;text-transform:lowercase;}
+  .crow input:focus-visible{outline:2px solid var(--cyan);outline-offset:1px;}
   .btns button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
 
   #hints{position:fixed;left:28px;bottom:24px;z-index:5;display:flex;gap:8px;pointer-events:none;}
@@ -221,6 +229,10 @@
         </select></div>
     </div>
     <div class="grp">
+      <h3>色彩自定义（色值可调）</h3>
+      <div id="colorRows"></div>
+    </div>
+    <div class="grp">
       <h3>联动与背景</h3>
       <div class="switchrow"><label for="swSync">联动前台（实时同步）</label><span class="sw"><input type="checkbox" id="swSync" checked><i></i></span></div>
       <div class="row"><div class="lab"><label for="selBg">预览背景</label></div>
@@ -258,7 +270,7 @@
 } }
 </script>
 <script type="module">
-import { createDNAHelix } from './engine.js';
+import { createDNAHelix, COLOR_SLOTS } from './engine.js';
 import { load, save, subscribe, reset, savedAt } from './store.js';
 
 const $ = id=>document.getElementById(id);
@@ -317,6 +329,30 @@ function setUI(c){
 }
 function applyBg(mode){ document.body.dataset.bg = mode; }
 function syncLabel(){ $('syncState').textContent = syncOn ? '已联动前台' : '仅本页'; }
+// 色值编辑器：每个色位 = 标签 + 取色器 + hex 文本，实时生效并联动
+function buildColorRows(){
+  const host = $('colorRows'); host.innerHTML = '';
+  for(const s of COLOR_SLOTS){
+    const row = document.createElement('div'); row.className = 'crow';
+    const lab = document.createElement('label'); lab.textContent = s.label; lab.htmlFor = 'cp_'+s.slot;
+    const cp = document.createElement('input'); cp.type='color'; cp.id='cp_'+s.slot;
+    const tx = document.createElement('input'); tx.type='text'; tx.id='tx_'+s.slot; tx.spellcheck=false; tx.setAttribute('aria-label', s.label+' 色值');
+    cp.addEventListener('input', ()=>{ tx.value=cp.value; helix.setColor(s.slot, cp.value); push({colors:helix.state.colors}); });
+    tx.addEventListener('change', ()=>{
+      let v = tx.value.trim(); if(!/^#?[0-9a-fA-F]{6}$/.test(v)) { tx.value = cp.value; return; }
+      if(v[0]!=='#') v='#'+v; v=v.toLowerCase();
+      cp.value=v; helix.setColor(s.slot, v); push({colors:helix.state.colors});
+    });
+    row.append(lab, cp, tx); host.appendChild(row);
+  }
+}
+function refreshColors(){
+  const c = helix.getColors();
+  for(const s of COLOR_SLOTS){
+    const cp=$('cp_'+s.slot), tx=$('tx_'+s.slot);
+    if(cp){ cp.value=c[s.slot]; tx.value=c[s.slot]; }
+  }
+}
 function axisVec(){ return [+ui.axX.value||0, +ui.axY.value||0, +ui.axZ.value||0]; }
 function pivotVec(){ return [+ui.pvX.value||0, +ui.pvY.value||0, +ui.pvZ.value||0]; }
 function applyAxis(){
@@ -345,7 +381,7 @@ ui.rBase.addEventListener('input', ()=>{ helix.setBaseAlpha(+ui.rBase.value); pu
 ui.rZoom.addEventListener('input', ()=>{ helix.setZoom(+ui.rZoom.value); push({zoom:+ui.rZoom.value}); syncOut(); });
 ui.swRot.addEventListener('change', ()=>{ helix.setAutoRotate(ui.swRot.checked); push({rot:ui.swRot.checked}); });
 ui.swAttract.addEventListener('change', ()=>{ helix.setForceMode(ui.swAttract.checked?'attract':'repel'); push({attract:ui.swAttract.checked}); });
-ui.selPal.addEventListener('change', ()=>{ helix.setPalette(ui.selPal.value); push({palette:ui.selPal.value}); });
+ui.selPal.addEventListener('change', ()=>{ helix.setPalette(ui.selPal.value); refreshColors(); push({palette:ui.selPal.value, colors:{}}); });
 ui.selBg.addEventListener('change', ()=>{ applyBg(ui.selBg.value); push({bg:ui.selBg.value}); });
 ui.swSync.addEventListener('change', ()=>{ syncOn=ui.swSync.checked; save({sync:syncOn}); syncLabel(); });
 $('bReset').addEventListener('click', ()=>{ helix.reset(); ui.rZoom.value=1; push({zoom:1}); syncOut(); });
@@ -357,9 +393,9 @@ $('bShot').addEventListener('click', ()=>{
   const a = document.createElement('a'); a.href=url; a.download='dna-particles.png'; a.click();
 });
 // 远程（其它预览标签）配置变更 → 回显，不再回写避免回环
-subscribe(c=>{ helix.applyConfig(c); setUI(c); applyBg(c.bg||'home'); saveInfo(); });
+subscribe(c=>{ helix.applyConfig(c); setUI(c); applyBg(c.bg||'home'); refreshColors(); saveInfo(); });
 $('bDefault').addEventListener('click', ()=>{
-  cfg = reset(); helix.applyConfig(cfg); setUI(cfg); applyBg(cfg.bg||'home'); saveInfo(); syncLabel();
+  cfg = reset(); helix.applyConfig(cfg); setUI(cfg); applyBg(cfg.bg||'home'); refreshColors(); saveInfo(); syncLabel();
 });
 // 窄屏时缩小并上移螺旋，使其完整落在控制台上方；宽屏恢复配置缩放
 function mobileOffset(){
@@ -375,6 +411,7 @@ syncOut();
 helix.ready.then(()=>{
   helix.applyConfig(cfg);
   setUI(cfg); applyBg(cfg.bg||'home'); syncLabel(); saveInfo();
+  buildColorRows(); refreshColors();
   $('stCount').textContent = helix.particleCount.toLocaleString();
   mobileOffset();
   setInterval(()=>{ $('stFps').textContent = helix.fps; }, 500);

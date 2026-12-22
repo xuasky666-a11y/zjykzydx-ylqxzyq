@@ -11,8 +11,8 @@ export const DEFAULTS = {
   pivot: 'centroid', pivotVec: [0, 0, 0],
   reverse: false,
   force: 1, attract: false,
-  density: 1, size: 1, glow: 1, ambient: 0.5,
-  palette: 'orig', baseAlpha: 0.9,
+  density: 1, size: 1, glow: 1, ambient: 0.35,
+  palette: 'orig', baseAlpha: 0.9, colors: {},
   zoom: 1,
   bg: 'home',        // home=首页同色 | transparent=透明 | dark=深色
   sync: true,        // 预览台改动是否实时联动前台

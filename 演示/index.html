@@ -568,8 +568,10 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
         speed:cfg.speed, density:cfg.density, size:cfg.size, glow:cfg.glow, ambient:cfg.ambient,
         orbit:false, zoomWheel:false, pointer:true, forceMode:cfg.attract?'attract':'repel', force:cfg.force,
         zoom:cfg.zoom, quality:1,
-        // 对齐设计图：canvas 整体右旋 40° + 放大 1.65× + 平移，使螺旋中心/尺寸/倾角与 hero-illustration 一致
-        canvasTransform:'translate(40px, 79.5px) rotate(40deg) scale(1.65)',
+        // 对齐设计图倾角(右旋40°)但整体收进左栏不裁切：scale≈1.03 + 居中偏左
+        canvasTransform:'translate(-10px, 0px) rotate(40deg) scale(1.03)',
+        // 浮粒收在左栏内，避免边缘出现被裁切的散点
+        overrides:{ ambDots:{sphere:26}, ambHelix:{sphere:24}, ambSquig:{sphere:30} },
         staticFrame:staticMode, pauseOffscreen:!staticMode,
       });
       await helix.ready;

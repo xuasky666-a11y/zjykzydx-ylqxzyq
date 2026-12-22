@@ -7,6 +7,16 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const BASE_ZOOM = 7.3305562, REF_PX = 800, ROT_RAD = 0.20944;
 
+// 可编辑色位（槽位 → 中文标签），供控制台色值编辑
+export const COLOR_SLOTS = [
+  { slot:'base.0',  label:'骨架·主' }, { slot:'base.1',  label:'骨架·副' },
+  { slot:'mini1.0', label:'中点·主' }, { slot:'mini1.1', label:'中点·副' },
+  { slot:'mini2.0', label:'细斑·主' }, { slot:'mini2.1', label:'细斑·副' },
+  { slot:'em1.0',   label:'光点·主' }, { slot:'em1.1',   label:'光点·副' },
+  { slot:'em2.0',   label:'大光点·主' }, { slot:'em2.1', label:'大光点·副' },
+  { slot:'amb.0',   label:'浮粒·主' }, { slot:'amb.1',   label:'浮粒·副' },
+];
+
 export const PALETTES = {
   // 原版：Spline 线性空间真值
   orig: { base:[[1,0.2,0.545],[0.003922,0.443137,0.87451]], mini1:[[0.917817,0.453043,0.662192],[0.189098,0.806712,0.989116]],
@@ -117,12 +127,12 @@ export function createDNAHelix(container, opts={}){
     density:1, size:1, glow:1, ambient:1, zoom:1, quality:1,
     fit:'ref800', fitHeight:0.92, worldHeight:100, pixelRatioCap:2,
     overrides:{}, staticFrame:false, pauseOffscreen:true, tilt:null, tiltAngle:0,
-    canvasTransform:'', baseAlpha:0.9,
+    canvasTransform:'', baseAlpha:0.9, colors:null,
   }, opts);
 
   const state = { rot:o.autoRotate, speed:o.speed, force:o.force, forceMode:o.forceMode,
     density:o.density, size:o.size, glow:o.glow, ambient:o.ambient, zoom:o.zoom, zoomTarget:o.zoom,
-    palette:o.palette, seed:7, spin:0, baseAlpha:o.baseAlpha,
+    palette:o.palette, seed:7, spin:0, baseAlpha:o.baseAlpha, colors:Object.assign({}, o.colors||{}),
     spinAxis:[0,1,0], spinSign:1, pivotMode:'centroid', pivotCustom:[0,0,0] };
 
   // 资产已把螺旋中轴对齐到 local Y 并居中；自转绕 Y = 绕 DNA 正中心中轴（模型自转，非相机公转）。
@@ -181,12 +191,25 @@ export function createDNAHelix(container, opts={}){
   }
 
   function applyPalette(){
-    const p = PALETTES[state.palette] || PALETTES.orig;
     for(const s of systems){
-      const c = p[s.def.pal];
-      if(Array.isArray(c[0])) s.uni.uColA.value.setRGB(c[0][0],c[0][1],c[0][2]); else s.uni.uColA.value.set(c[0]);
-      if(Array.isArray(c[1])) s.uni.uColB.value.setRGB(c[1][0],c[1][1],c[1][2]); else s.uni.uColB.value.set(c[1]);
+      const key = s.def.pal;
+      const srcKey = key==='amb2' ? 'amb' : key;   // 浮粒2 跟随浮粒自定义
+      for(const [idx,uni] of [[0,'uColA'],[1,'uColB']]){
+        const hex = state.colors[srcKey+'.'+idx] || presetHex(state.palette, key, idx);
+        s.uni[uni].value.set(hex);
+      }
     }
+  }
+  // 预设色 → sRGB hex（orig 为线性真值，需转换供色值编辑显示）
+  function presetHex(pal, key, idx){
+    const c = (PALETTES[pal] || PALETTES.orig)[key];
+    const v = c[idx];
+    if(Array.isArray(v)){
+      const col = new THREE.Color();
+      col.setRGB(v[0],v[1],v[2],THREE.LinearSRGBColorSpace);
+      return '#'+col.getHexString();
+    }
+    return v;
   }
   function applyParams(){
     for(const s of systems){
@@ -383,7 +406,16 @@ export function createDNAHelix(container, opts={}){
     ready, state, systems, camera, renderer, controls,
     get fps(){ return fps; },
     get particleCount(){ return defs.reduce((a,d)=>a+d.count,0); },
-    setPalette(p){ state.palette=p; applyPalette(); if(o.staticFrame) renderOnce(); },
+    setPalette(p){ state.palette=p; state.colors={}; applyPalette(); if(o.staticFrame) renderOnce(); },
+    setColor(slot,hex){ state.colors[slot]=hex; applyPalette(); if(o.staticFrame) renderOnce(); },
+    getColors(){
+      const out = {};
+      for(const s of COLOR_SLOTS){
+        const key = s.slot.split('.')[0];
+        out[s.slot] = state.colors[s.slot] || presetHex(state.palette, key==='amb2'?'amb':key, +s.slot.split('.')[1]);
+      }
+      return out;
+    },
     setDensity(v){ state.density=v; applyParams(); if(o.staticFrame) renderOnce(); },
     setSize(v){ state.size=v; applyParams(); if(o.staticFrame) renderOnce(); },
     setGlow(v){ state.glow=v; applyParams(); if(o.staticFrame) renderOnce(); },
@@ -404,6 +436,7 @@ export function createDNAHelix(container, opts={}){
       if(c.glow!==undefined) state.glow=+c.glow;
       if(c.ambient!==undefined) state.ambient=+c.ambient;
       if(c.palette!==undefined) this.setPalette(c.palette);
+      if(c.colors!==undefined){ state.colors=Object.assign({}, c.colors); applyPalette(); }
       if(c.baseAlpha!==undefined) state.baseAlpha=+c.baseAlpha;
       if(c.zoom!==undefined) state.zoomTarget=+c.zoom;
       applyParams();
