@@ -1,0 +1,21 @@
+<svg width="22" height="20" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_0_176)">
+<path d="M18.5611 3.0303C18.7773 3.0303 18.9394 3.18847 18.9394 3.37629C18.9394 3.38618 18.9286 3.38618 18.9286 3.38618V3.40595V3.65309C18.9286 3.86068 18.7448 4.02873 18.5179 4.02873H17.8369V12.9948C17.8369 14.0031 17.1235 14.9818 16.021 14.9818H14.205L15.34 16.0593C15.5237 16.2273 15.4697 16.5338 15.2319 16.7612C14.9833 16.9885 14.6482 17.038 14.4644 16.8699L12.3999 14.9818H8.41135L6.2063 16.8699C6.02254 17.0281 5.67665 16.9885 5.43885 16.7612C5.20105 16.5437 5.14701 16.2273 5.33076 16.0593L6.59542 14.9818H4.4228C3.32027 14.9818 2.60687 14.0031 2.60687 12.9948V4.03862H1.9259C1.69891 4.03862 1.51515 3.87057 1.51515 3.66297V3.37629C1.51515 3.18847 1.6881 3.0303 1.89347 3.0303H18.5611ZM8.52273 7.03618V10.7669C8.52273 11.2365 9.06356 11.5214 9.47783 11.2702L12.4001 9.49812C12.7754 9.27057 12.7879 8.75066 12.424 8.50677L9.50173 6.54813C9.08935 6.27173 8.52273 6.55421 8.52273 7.03618Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_176)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_176" x="0" y="2.0202" width="21.4647" height="17.9798" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.5" dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.20028 0 0 0 0 0.228392 0 0 0 0 0.312728 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_176"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_176" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_176" x1="2.7266" y1="3.78387" x2="18.9394" y2="16.9697" gradientUnits="userSpaceOnUse">
+<stop offset="0.312677" stop-color="white"/>
+<stop offset="1" stop-color="#999DA1"/>
+</linearGradient>
+</defs>
+</svg>

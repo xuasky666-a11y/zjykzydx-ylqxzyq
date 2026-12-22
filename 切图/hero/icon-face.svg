@@ -1,0 +1,26 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_0_186)">
+<path d="M13.333 1.72421C13.5703 1.86709 13.7122 2.12665 13.7045 2.40349L13.5812 6.81581L16.8557 9.79319C17.0612 9.97999 17.1498 10.2631 17.0874 10.5337C17.0251 10.8043 16.8216 11.0202 16.5551 11.0983L12.2991 12.3459L10.4663 16.3668C10.3515 16.6186 10.1102 16.7892 9.8346 16.8133C9.55898 16.8375 9.29167 16.7115 9.13485 16.4836L6.62808 12.8399L2.21849 12.347C1.94265 12.3161 1.70491 12.1388 1.59667 11.8832C1.48843 11.6276 1.52654 11.3335 1.69635 11.114L4.40138 7.61625L3.51042 3.29254C3.45449 3.02112 3.54914 2.74062 3.75808 2.55857C3.96702 2.37651 4.25783 2.32116 4.51904 2.41372L8.70004 3.89523L12.5589 1.71356C12.8 1.57725 13.0958 1.58132 13.333 1.72421Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_186)"/>
+<path d="M13.2898 13.1885C13.589 12.888 14.0752 12.8869 14.3758 13.1861L16.8167 15.6161C17.1173 15.9153 17.1184 16.4015 16.8191 16.7021C16.5199 17.0027 16.0337 17.0038 15.7331 16.7045L13.2922 14.2746C12.9916 13.9753 12.9906 13.4891 13.2898 13.1885Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_0_186)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_186" x="0" y="0.5902" width="19.6668" height="19.4098" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.5" dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.20028 0 0 0 0 0.228392 0 0 0 0 0.312728 0 0 0 0.4 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_186"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_186" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_186" x1="2.61848" y1="2.442" x2="19.3624" y2="13.5191" gradientUnits="userSpaceOnUse">
+<stop offset="0.312677" stop-color="white"/>
+<stop offset="1" stop-color="#999DA1"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_186" x1="2.61848" y1="2.442" x2="19.3624" y2="13.5191" gradientUnits="userSpaceOnUse">
+<stop offset="0.312677" stop-color="white"/>
+<stop offset="1" stop-color="#999DA1"/>
+</linearGradient>
+</defs>
+</svg>

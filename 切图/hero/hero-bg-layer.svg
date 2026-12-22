@@ -1,0 +1,16 @@
+<svg width="1920" height="970" viewBox="0 0 1920 970" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_0_262" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="970">
+<rect width="1920" height="970" fill="url(#paint0_linear_0_262)"/>
+</mask>
+<g mask="url(#mask0_0_262)">
+<rect width="1920" height="970" fill="#0075FA"/>
+<rect width="1920" height="970" fill="white" fill-opacity="0.95"/>
+<rect width="1920" height="970" fill="black" fill-opacity="0.04"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_262" x1="960" y1="0" x2="960" y2="970" gradientUnits="userSpaceOnUse">
+<stop offset="0.499427" stop-opacity="0"/>
+<stop offset="0.98"/>
+</linearGradient>
+</defs>
+</svg>

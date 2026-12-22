@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>浙江药科职业大学医疗器械专业群</title>
+<link rel="icon" type="image/png" href="../切图/favicon.png">
+<link rel="preload" as="image" href="../切图/hero/hero-illustration.png" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="../切图/fonts/PuHuiTi-55-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../切图/fonts/PuHuiTi-900-Heavy.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../切图/fonts/SourceHanSansCN-Heavy-sub.woff2" crossorigin>
+<link rel="stylesheet" href="assets/nav.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+  html{scrollbar-width:none;}
+  html::-webkit-scrollbar{display:none;}
+  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#E9EEF5;}
+  img{display:block;}
+
+  /* ===== 等比缩放舞台（强制） ===== */
+  .scale-wrap{position:relative;width:100%;overflow:hidden;}
+  /* 页面底色誊自 Figma 首页 frame 12001:184229 fills=#E9EEF5；首屏底部渐变收口到同色系，与下方模块自然衔接 */
+  .stage{width:1920px;height:11124px;position:absolute;top:0;left:50%;transform-origin:top center;background:#E9EEF5;}
+
+  /* ===== 模块基类：本页全模块绝对定位 ===== */
+  section{position:absolute;left:0;width:1920px;padding:0;display:block;scroll-margin-top:var(--hdr-h,100px);}
+  section img{position:absolute;}
+
+  /* ===== 滚动入场动效（IO+scroll 双驱动） ===== */
+  section{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+  section.reveal{opacity:1;transform:none;}
+
+  /* ===== ?static=1 验收模式 ===== */
+  html.static *, html.static *::before, html.static *::after{animation:none !important;transition:none !important;}
+  html.static section{opacity:1 !important;transform:none !important;}
+
+  /* ===== 字体（首屏新增：思源黑体 Heavy 子集 / Inter 子集） ===== */
+  @font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../切图/fonts/PuHuiTi-55-Regular.woff2") format("woff2");font-weight:400;font-display:swap;}
+  @font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../切图/fonts/PuHuiTi-65-Medium.woff2") format("woff2");font-weight:500;font-display:swap;}
+  @font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../切图/fonts/PuHuiTi-85-Bold.woff2") format("woff2");font-weight:700;font-display:swap;}
+  @font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../切图/fonts/PuHuiTi-900-Heavy.woff2") format("woff2");font-weight:900;font-display:swap;}
+  @font-face{font-family:"Source Han Sans CN";src:url("../切图/fonts/SourceHanSansCN-Heavy-sub.woff2") format("woff2");font-weight:900;font-display:swap;}
+  @font-face{font-family:"Inter";src:url("../切图/fonts/Inter-Regular-sub.woff2") format("woff2");font-weight:400;font-display:swap;}
+
+  /* ===== 首屏（Figma 12001:184397：1920×970；三层渐变底 + 背景叠加层） ===== */
+  /* 新首屏为 flex 流式布局：图片默认流内，仅定位元素绝对 */
+  #hero img{position:static;}
+  #hero .bg-layer,#hero .hero-illus,#hero .pphoto,#hero .pconn .line,#hero .dk-robot,#hero .dk-corner{position:absolute;}
+  #hero{height:970px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(231,237,244,0) 75%,rgba(231,237,244,1) 100%),
+      linear-gradient(180deg,rgba(221,225,230,1) 0%,rgba(221,225,230,0) 19%),
+      radial-gradient(circle at 90% -7%,rgba(250,253,253,1) 25%,rgba(213,224,232,1) 63%,rgba(211,218,224,1) 79%,rgba(220,225,229,1) 98%);}
+  #hero .bg-layer{left:0;top:0;width:1920px;height:970px;z-index:0;}
+  #hero .hero-main{position:absolute;left:0;top:100px;width:1920px;height:870px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;}
+  #hero .hero-row{display:flex;align-items:stretch;gap:20px;padding:0 40px;flex:1;min-height:0;}
+  #hero .hero-left{position:relative;width:820px;flex:none;overflow:hidden;}
+  #hero .hero-illus{left:-140.63px;top:-274.26px;width:1137.99px;height:1138.46px;}
+  #hero .hero-right{width:1000px;flex:none;display:flex;flex-direction:column;justify-content:space-between;padding:50px 40px 80px;}
+  #hero .hero-titles{display:flex;flex-direction:column;gap:30px;}
+  #hero .bigtitle{display:flex;flex-direction:column;gap:16px;}
+  #hero .bigtitle .l1{font-family:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;font-size:34px;line-height:1.2em;font-weight:700;letter-spacing:.02em;
+    background:linear-gradient(90deg,#3D404D 0%,#2B4B6B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  #hero .bigtitle .l2{font-family:"Source Han Sans CN","Alibaba PuHuiTi 3.0",sans-serif;font-size:64px;line-height:1.2em;font-weight:900;letter-spacing:.08em;
+    background:linear-gradient(167deg,#292C33 27%,#2B4B6B 87%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  #hero .hero-desc{width:800px;font-family:"PingFang SC",sans-serif;font-size:20px;line-height:1.6em;font-weight:400;color:rgba(26,34,51,.6);}
+  #hero .hero-cta{display:flex;align-items:center;gap:64px;align-self:flex-start;}
+  #hero .cta-dark{display:flex;align-items:center;justify-content:center;padding:16px 60px;border:0;border-radius:40px;cursor:pointer;
+    background:radial-gradient(circle at 50% 100%,rgba(96,98,102,.7) 0%,rgba(96,98,102,0) 43%),radial-gradient(circle at 50% 100%,rgba(78,87,102,1) 0%,rgba(26,36,51,1) 100%);
+    font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:18px;line-height:1.2em;font-weight:900;color:#FFF;text-shadow:0 .6px 2px rgba(0,0,0,.1);transition:filter .25s ease,transform .15s ease;}
+  #hero .cta-dark img{width:16px;height:16px;}
+  #hero .cta-dark:hover{filter:brightness(1.15);}
+  #hero .cta-dark:active{transform:scale(.97);}
+  #hero .cta-vdiv{width:1px;height:24px;background:rgba(0,0,0,.3);}
+  #hero .logo-small{width:228.08px;height:48px;}
+
+  /* 首屏左：主干学科浮卡 P1/P2（卡面代码 + 照片/连线切图） */
+  #hero .pgroup{position:absolute;}
+  #hero .p1-group{left:63.19px;top:107.05px;width:292.87px;height:125px;}
+  #hero .p2-group{left:539.71px;top:273.44px;width:262.44px;height:151.56px;}
+  #hero .pcard{position:absolute;width:189px;height:125px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;
+    border:1.6px solid #FFF;border-radius:24px;}
+  #hero .p1-group .pcard{left:0;top:0;background:#E1E4F5;}
+  #hero .p2-group .pcard{left:73.44px;top:0;background:#DCEBFA;}
+  #hero .pphoto{position:absolute;z-index:0;pointer-events:none;}
+  #hero .p1-group .pphoto{left:91.41px;top:31.87px;width:157.55px;height:157.55px;}
+  #hero .p2-group .pp-a{position:absolute;left:120.19px;top:25.67px;width:114.77px;height:114.77px;z-index:0;}
+  #hero .p2-group .pp-b{position:absolute;left:73.13px;top:41.75px;width:116px;height:136.57px;object-fit:fill;z-index:0;}
+  #hero .phead{display:flex;align-items:center;gap:8px;position:relative;z-index:1;}
+  #hero .phead span{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:22px;line-height:1.2em;font-weight:900;color:#333;}
+  #hero .pname{display:flex;flex-direction:column;gap:4px;position:relative;z-index:1;}
+  #hero .pname .cn{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:16px;line-height:1.2em;font-weight:900;color:#30A0EF;}
+  #hero .pname .en{font-family:"Inter","PingFang SC",sans-serif;font-size:12px;line-height:1.2em;font-weight:400;color:#666;}
+  #hero .pconn{position:absolute;}
+  #hero .p1-conn{left:182.11px;top:25.67px;width:110.77px;height:63.24px;}
+  #hero .p2-conn{left:0;top:80.81px;width:79.44px;height:70.75px;}
+  #hero .pconn .line{position:absolute;}
+  #hero .p1-conn .line{left:6px;top:6px;width:73.49px;height:24.74px;}
+  #hero .p2-conn .line{left:27.49px;top:6px;width:47.65px;height:37.33px;}
+  #hero .pconn .pill{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:35px;}
+  #hero .p1-conn .pill{left:68.77px;top:21.24px;padding:10.5px;background:linear-gradient(135deg,#222126 38%,#44424D 86%);}
+  #hero .p1-conn .pill img{width:21px;height:21px;}
+  #hero .p2-conn .pill{left:0;top:30.75px;padding:10px;border-radius:33.33px;background:#FFF;}
+  #hero .p2-conn .pill img{width:20px;height:20px;}
+  #hero .pconn .dotw{position:absolute;width:12px;height:12px;border-radius:50%;background:#FFF;}
+  #hero .p1-conn .dotw{left:0;top:0;}
+  #hero .p2-conn .dotw{left:67.44px;top:0;}
+  #hero .chat-chip{position:absolute;left:737.14px;top:116.05px;padding:7.5px;border-radius:25px;background:#FFF;opacity:.8;}
+  #hero .chat-chip img{width:15px;height:15px;}
+
+  /* 首屏底部三卡 */
+  #hero .hero-bottom{position:relative;display:flex;align-items:center;gap:24px;padding:0 0 40px 80px;}
+  #hero .hcard{background:#FFF;border-radius:36px;padding:30px;display:flex;flex-direction:column;gap:20px;height:340px;}
+  #hero .hcard-head{display:flex;align-items:center;justify-content:space-between;padding:0 10px;}
+  #hero .hcard-head h3{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:28px;line-height:1.2em;font-weight:900;letter-spacing:.02em;color:#292C33;}
+  /* 数据卡 */
+  #hero .card-data{width:390px;flex:none;}
+  #hero .cd-arrow{width:36px;height:36px;border-radius:60px;background:#DCE1E6;display:flex;align-items:center;justify-content:center;padding:6px;}
+  #hero .cd-arrow img{width:14px;height:14px;}
+  #hero .cd-grid{flex:1;min-height:0;display:flex;flex-direction:column;background:#E9EFF5;border-radius:24px;overflow:hidden;}
+  #hero .cd-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:4px;}
+  #hero .cd-row.last{align-items:flex-end;}
+  #hero .cd-cell{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px;}
+  #hero .cd-row:first-child .cd-cell{border-bottom:1px solid rgba(26,26,26,.1);}
+  #hero .cd-cell .lab{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:15px;line-height:1.4em;font-weight:500;color:#3D454D;}
+  #hero .cd-valrow{display:flex;align-items:flex-end;justify-content:space-between;}
+  #hero .cd-val{display:flex;align-items:baseline;font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:20px;line-height:1.4em;font-weight:700;color:#0171DF;font-variant-numeric:tabular-nums;}
+  #hero .cd-num,#hero .cd-unit{font:inherit;color:inherit;}
+  #hero .cd-orb{width:34px;height:34px;flex:none;border-radius:40px;display:flex;align-items:center;justify-content:center;padding:8px;
+    background:linear-gradient(135deg,#777B86 0%,#9D9D9D 100%);
+    box-shadow:inset -4px -4px 6px 0 #DEE0E1,inset 4px 4px 5px 0 rgba(35,37,49,.48);
+    border:.6px solid transparent;background-clip:padding-box;position:relative;}
+  #hero .cd-orb img{width:18px;height:18px;}
+  #hero .cd-vdiv{width:1px;height:96px;flex:none;background:rgba(26,26,26,.1);}
+  /* 课程体系卡 */
+  #hero .card-course{flex:1;min-width:0;overflow:hidden;}
+  #hero .cc-toggle{display:flex;align-items:stretch;gap:4px;padding:2px;border-radius:32px;background:#E4EDF7;}
+  #hero .cc-toggle .tg{width:32px;height:32px;border-radius:32px;display:flex;align-items:center;justify-content:center;padding:8px;}
+  #hero .cc-toggle .tg.on{background:#FFF;}
+  #hero .cc-toggle img{width:16px;height:16px;}
+  #hero .cc-row{flex:1;min-height:0;position:relative;overflow:hidden;}
+  #hero .cc-track{display:flex;align-items:stretch;gap:16px;height:100%;width:max-content;will-change:transform;}
+  #hero .li{width:166px;flex:none;display:flex;flex-direction:column;justify-content:space-between;}
+  #hero .li-img{width:166px;flex:1;min-height:0;object-fit:fill;border-radius:24px 24px 0 0;}
+  #hero .li-mask{display:flex;flex-direction:column;gap:8px;padding:20px 18px;border-radius:0 0 20px 20px;border:1px solid rgba(255,255,255,.6);border-top:0;
+    background:linear-gradient(180deg,#DFEBF7 46%,#D9E3F7 100%);}
+  #hero .li-mask .t{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:17px;line-height:1.4em;font-weight:700;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #hero .li-mask .s{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:14px;line-height:1.4em;font-weight:400;color:#6C748B;}
+  /* 深色专业卡 */
+  #hero .card-dark{width:800px;flex:none;height:340px;position:relative;display:flex;justify-content:space-between;overflow:hidden;
+    border-radius:40px 0 40px 40px;background:linear-gradient(175deg,#222126 18%,#636D80 100%);
+    box-shadow:0 2px 4px 0 rgba(189,200,223,.4);-webkit-backdrop-filter:blur(25px);backdrop-filter:blur(25px);}
+  #hero .dk-robot{left:51.28px;top:49.08px;width:294.72px;height:290.92px;}
+  #hero .dk-col{width:470px;flex:none;margin-left:auto;display:flex;flex-direction:column;gap:20px;padding:40px 80px 40px 60px;position:relative;z-index:1;}
+  #hero .dk-col h3{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:32px;line-height:1.4em;font-weight:900;color:#FFF;}
+  #hero .dk-desc{flex:1;min-height:0;font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:18px;line-height:1.6em;font-weight:400;color:#FFF;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;}
+  #hero .dk-cta{display:flex;align-items:center;font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:18px;line-height:1.4em;font-weight:400;color:#0066DB;text-decoration:none;}
+  #hero .dk-cta img{width:16px;height:16px;}
+  #hero .dk-corner{left:1880px;top:-40px;width:40px;height:40px;}
+
+  /* ===== 换皮守卫：二级页尚未建设，点击 pages/* 链接时给玻璃提示而非 404 ===== */
+  .wip-toast{position:fixed;left:50%;bottom:48px;z-index:200;transform:translate(-50%,16px);
+    display:flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:80px;border:1px solid #FFF;
+    background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.86));
+    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,60,140,.16);
+    font-family:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;font-size:16px;font-weight:700;color:#237DFA;
+    opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s;pointer-events:none;white-space:nowrap;}
+  .wip-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+  .wip-toast .wip-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#0075FA;}
+  @media (prefers-reduced-motion:reduce){.wip-toast{transition:none;}#hero .cta-dark{transition:none;}}
+</style>
+<script>/* ?static=1 验收模式开关 */
+if(location.search.indexOf('static')>=0){document.documentElement.classList.add('static');}</script>
+</head>
+<body>
+<div class="wip-toast" id="wipToast" role="status" aria-live="polite"><span class="wip-dot"></span><span>二级页面建设中，敬请期待</span></div>
+<div class="scale-wrap" id="scaleWrap"><div class="stage" id="stage">
+
+  <!-- 1 首屏 0,0,1920,970（Figma 12001:184397 代码 1:1 还原） -->
+  <section id="hero" style="top:0;height:970px;">
+    <img class="bg-layer" src="../切图/hero/hero-bg-layer.svg" alt="">
+    <div class="hero-main">
+      <div class="hero-row">
+        <div class="hero-left">
+          <img class="hero-illus" src="../切图/hero/hero-illustration.png" alt="">
+          <div class="pgroup p1-group">
+            <div class="pcard">
+              <img class="pphoto" src="../切图/hero/hero-p1-mol.png" alt="">
+              <div class="phead"><span>主干学科</span><span>P1</span></div>
+              <div class="pname"><span class="cn">医疗器械工程技术</span><span class="en">Clinical Medicine</span></div>
+            </div>
+            <div class="pconn p1-conn">
+              <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
+              <span class="pill"><img src="../切图/hero/icon-anchor.svg" alt=""></span>
+              <span class="dotw"></span>
+            </div>
+          </div>
+          <div class="pgroup p2-group">
+            <div class="pcard">
+              <img class="pp-a" src="../切图/hero/hero-p2-a.png" alt="">
+              <img class="pp-b" src="../切图/hero/hero-p2-b.png" alt="">
+              <div class="phead"><span>主干学科</span><span>P2</span></div>
+              <div class="pname"><span class="cn">临床医学</span><span class="en">Clinical Medicine</span></div>
+            </div>
+            <div class="pconn p2-conn">
+              <img class="line" src="../切图/hero/hero-p2-line.svg" alt="">
+              <span class="pill"><img src="../切图/hero/icon-graph.svg" alt=""></span>
+              <span class="dotw"></span>
+            </div>
+          </div>
+          <span class="chat-chip"><img src="../切图/hero/icon-chat.svg" alt=""></span>
+        </div>
+        <div class="hero-right">
+          <div class="hero-titles">
+            <div class="bigtitle">
+              <span class="l1">浙江药科职业大学医疗器械学院</span>
+              <span class="l2">医疗器械工程技术专业群</span>
+            </div>
+            <p class="hero-desc">聚焦医疗器械与大健康领域，围绕医疗器械产品生命周期，构建“医疗器械质量安全”“生物医用材料”“康复工程技术”等多维度协同发展的应用型学科体系。“医疗器械工程技术”专业群已入选2025年浙江省（第二批）高水平专业群建设计划，也是宁波市一流专业（A类）</p>
+          </div>
+          <div class="hero-cta">
+            <button class="cta-dark" type="button" data-href="pages/zhuanye.html"><span>点击查看</span><img src="../切图/hero/icon-arrow-right-white.svg" alt=""></button>
+            <span class="cta-vdiv"></span>
+            <img class="logo-small" src="../切图/hero/logo-small.png" alt="浙江药科职业大学">
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="hcard card-data">
+          <div class="hcard-head"><h3>专业群数据</h3><span class="cd-arrow"><img src="../切图/hero/icon-arrow-14.svg" alt=""></span></div>
+          <div class="cd-grid">
+            <div class="cd-row">
+              <div class="cd-cell"><span class="lab">群内专业数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="128">128</span><span class="cd-unit">门</span></span><span class="cd-orb"><img src="../切图/hero/icon-class.svg" alt=""></span></span></div>
+              <span class="cd-vdiv"></span>
+              <div class="cd-cell"><span class="lab">课程数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="13">13</span><span class="cd-unit">个</span></span><span class="cd-orb"><img src="../切图/hero/icon-face.svg" alt=""></span></span></div>
+            </div>
+            <div class="cd-row last">
+              <div class="cd-cell"><span class="lab">数字教材数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="9">9</span><span class="cd-unit">个</span></span><span class="cd-orb"><img src="../切图/hero/icon-feedback.svg" alt=""></span></span></div>
+              <span class="cd-vdiv"></span>
+              <div class="cd-cell"><span class="lab">专业师资数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="45">45</span><span class="cd-unit"></span></span><span class="cd-orb"><img src="../切图/hero/icon-graph-18.svg" alt=""></span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hcard card-course">
+          <div class="hcard-head"><h3>课程体系</h3>
+            <span class="cc-toggle"><span class="tg"><img src="../切图/hero/icon-file.svg" alt=""></span><span class="tg on"><img src="../切图/hero/icon-book.svg" alt=""></span></span>
+          </div>
+          <div class="cc-row" id="ccRow">
+            <div class="cc-track" id="ccTrack">
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-1.png" alt=""><div class="li-mask"><span class="t">人体解剖生理学</span><span class="s">讲师：张文杰</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-2.png" alt=""><div class="li-mask"><span class="t">智能医学仪器原理与设计</span><span class="s">讲师：张文杰</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-3.png" alt=""><div class="li-mask"><span class="t">医疗器械检测技术</span><span class="s">讲师：张文杰</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-4.png" alt=""><div class="li-mask"><span class="t">机械设计与制造</span><span class="s">讲师：张文杰</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-dark">
+          <img class="dk-robot" src="../切图/hero/hero-robot.png" alt="">
+          <div class="dk-col">
+            <h3>医疗器械专业</h3>
+            <p class="dk-desc">面向医疗仪器设备及器械制造行业的仪器仪表工程技术人员、医学设备管理工程技术人员、质量管理工程技术人员等职业，能够从事医疗器械技术支持与服务、产品开发、注册与质量管理等工作的高层次技术技能人才。
+本专业培养理想信念坚定，德、智、体、美、劳全面发展，具有一定的科学文化水平，良好的人文素养、医药道德和创新意识，精益求精的工匠精神，较强的就业能力和可持续发展的能力，熟悉法律法规和标准，掌握较为系统的医疗器械工程技术基础理论知识，具有较为复杂的技术应用、工程实践及管理实施能力，面向医疗仪器设备及器械制造行业的仪器仪表工程技术人员、医学设备管理工程技术人员、质量管理工程技术人员等职业，能够从事医疗器械技术支持与服务、产品开发、注册与质量管理等工作的高层次技术技能人才。</p>
+            <a class="dk-cta" href="pages/zhuanye.html"><span>点击查看</span><img src="../切图/hero/icon-arrow-right-blue.svg" alt=""></a>
+          </div>
+        </div>
+        <img class="dk-corner" src="../切图/hero/hero-corner.svg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.5 玻璃跳转条（隐藏保留结构） -->
+  <section id="m-links" style="display:none;top:1030px;height:160px;"></section>
+
+  <!-- 3 专业群概况 -->
+  <section id="m-gaikuang" style="top:1030px;height:827px;">
+    <img src="../切图/专业群概况.webp?v=20261125s" alt="专业群概况" loading="lazy" decoding="async" style="left:96px;top:0;width:1728px;height:859px;">
+  </section>
+
+  <!-- 4 专业建设 -->
+  <section id="m-zhuanye" style="top:1936.5px;height:875px;">
+    <img src="../切图/专业建设.webp?v=20261125s" alt="专业建设" loading="lazy" decoding="async" style="left:96px;top:0;width:1728px;height:875px;">
+  </section>
+
+  <!-- 5 课程建设 -->
+  <section id="m-kecheng" style="top:2860px;height:530px;">
+    <img src="../切图/课程建设.webp?v=20261125s" alt="课程建设" loading="lazy" decoding="async" style="left:96px;top:0;width:1728px;height:562px;">
+  </section>
+
+  <!-- 5.5 党建思政中心 -->
+  <section id="m-dangjian" style="top:3470px;height:777px;">
+    <img src="../切图/dangjian-title.webp?v=20261124f" alt="党建思政中心" loading="lazy" decoding="async" style="left:120px;top:0;width:1680px;height:43px;">
+    <img src="../切图/dangjian-container.webp?v=20261125s" alt="党建思政中心：党建动态双栏新闻列表" loading="lazy" decoding="async" style="left:120px;top:83px;width:1680px;height:694px;border-radius:30px;box-shadow:0 8px 24px rgba(49,46,153,.04);">
+    <img src="../切图/dangjian-card-1.webp?v=20261124f" alt="四习鸣理" loading="lazy" decoding="async" style="left:159px;top:122px;width:515.5px;height:142px;">
+    <img src="../切图/dangjian-card-2.webp?v=20261124f" alt="产业链+ 校企党建" loading="lazy" decoding="async" style="left:702.3px;top:122px;width:515.5px;height:142px;">
+    <img src="../切图/dangjian-card-3.webp?v=20261124f" alt="鹿鸣风华" loading="lazy" decoding="async" style="left:1245.7px;top:122px;width:515.5px;height:142px;">
+    <a href="pages/dangjian.html" aria-label="四习鸣理" style="position:absolute;left:160px;top:123px;width:513.3px;height:141px;border-radius:16px;cursor:pointer;"></a>
+    <a href="pages/dangjian.html" aria-label="产业链+ 校企党建" style="position:absolute;left:703.3px;top:123px;width:513.3px;height:141px;border-radius:16px;cursor:pointer;"></a>
+    <a href="pages/dangjian.html" aria-label="鹿鸣风华" style="position:absolute;left:1126.7px;top:123px;width:513.3px;height:141px;border-radius:16px;cursor:pointer;"></a>
+    <a href="pages/dangjian.html" aria-label="查看更多 党建思政中心" style="position:absolute;left:1693px;top:2px;width:107px;height:39px;cursor:pointer;"></a>
+  </section>
+
+  <!-- 6 虚拟展厅 -->
+  <section id="m-zhanting" style="top:4327px;height:916px;">
+    <img src="../切图/Frame%202136638154.webp?v=20261125s" alt="虚拟展厅" loading="lazy" decoding="async" style="left:96px;top:0;width:1728px;height:948px;">
+  </section>
+
+  <!-- 9 数字教材 -->
+  <section id="m-shuzi" style="top:5323px;height:583px;">
+    <img src="../切图/数字教材.webp?v=20261125s" alt="数字教材" loading="lazy" decoding="async" style="left:90px;top:0;width:1740px;height:625px;">
+  </section>
+
+  <!-- 10 虚拟仿真 -->
+  <section id="m-xuni" style="top:5986px;height:879px;">
+    <img src="../切图/虚拟仿真.webp?v=20261125s" alt="虚拟仿真" loading="lazy" decoding="async" style="left:96px;top:0;width:1728px;height:911px;">
+  </section>
+
+  <!-- 7 教师档案袋 -->
+  <section id="m-shizi" style="top:6945px;height:825px;">
+    <img src="../切图/教师档案袋.webp?v=20261125s" alt="教师档案袋" loading="lazy" decoding="async" style="left:96px;top:0;width:1728px;height:857px;">
+  </section>
+
+  <!-- 8 虚拟教研室 -->
+  <section id="m-shixun" style="top:7850px;height:691px;">
+    <img src="../切图/虚拟教研室.webp?v=20261125s" alt="虚拟教研室" loading="lazy" decoding="async" style="left:96px;top:0;width:1728px;height:723px;">
+  </section>
+
+  <!-- 11 校企合作 -->
+  <section id="m-xiaoqi" style="top:8621px;height:623px;">
+    <img src="../切图/校企合作.webp?v=20261125s" alt="校企合作" loading="lazy" decoding="async" style="left:90px;top:0;width:1740px;height:665px;">
+  </section>
+
+  <!-- 12 职教出海 -->
+  <section id="m-chuhai" style="top:9324px;height:705px;">
+    <img src="../切图/职教出海.webp?v=20261125s" alt="职教出海" loading="lazy" decoding="async" style="left:96px;top:0;width:1728px;height:737px;">
+  </section>
+
+  <!-- 13 AI能力中心 -->
+  <section id="m-ai" style="top:10109px;height:673px;">
+    <img src="../切图/AI能力中心.webp?v=20261125s" alt="AI能力中心" loading="lazy" decoding="async" style="left:90px;top:0;width:1740px;height:715px;">
+    <a href="pages/diag.html" aria-label="产业群支撑度分析" style="position:absolute;left:120px;top:83px;width:405px;height:285px;border-radius:24px;cursor:pointer;"></a>
+    <a href="pages/diag.html" aria-label="岗位支撑度分析" style="position:absolute;left:545px;top:83px;width:405px;height:285px;border-radius:24px;cursor:pointer;"></a>
+    <a href="pages/diag.html" aria-label="专业方案智能分析" style="position:absolute;left:970px;top:83px;width:405px;height:285px;border-radius:24px;cursor:pointer;"></a>
+    <a href="pages/diag.html" aria-label="专业分析报告" style="position:absolute;left:1395px;top:83px;width:405px;height:285px;border-radius:24px;cursor:pointer;"></a>
+    <a href="pages/ai-agent.html" aria-label="智能体管理" style="position:absolute;left:120px;top:388px;width:405px;height:285px;border-radius:24px;cursor:pointer;"></a>
+    <a href="pages/diag.html" aria-label="专业相关性分析" style="position:absolute;left:545px;top:388px;width:405px;height:285px;border-radius:24px;cursor:pointer;"></a>
+    <a href="pages/diag.html" aria-label="课程相关性分析" style="position:absolute;left:970px;top:388px;width:405px;height:285px;border-radius:24px;cursor:pointer;"></a>
+    <a href="pages/ai-kb.html" aria-label="AI知识库管理" style="position:absolute;left:1395px;top:388px;width:405px;height:285px;border-radius:24px;cursor:pointer;"></a>
+    <a href="pages/ai-agent.html" aria-label="查看更多 AI能力中心" style="position:absolute;left:1693px;top:2px;width:107px;height:39px;cursor:pointer;"></a>
+  </section>
+
+  <!-- 14 底部 -->
+  <section id="footer" style="top:10862px;height:262px;">
+    <img src="../切图/底部.webp?v=20261125s" alt="底部" loading="lazy" decoding="async" style="left:0;top:0;width:1920px;height:262px;">
+  </section>
+
+</div></div>
+
+<script>window.NAV_CONFIG={base:'',mode:'home'};</script>
+<script src="assets/nav.js"></script>
+<script>
+  // 等比缩放舞台（高度取布局值）
+  var DESIGN_W=1920, stage=document.getElementById('stage'), wrap=document.getElementById('scaleWrap');
+  function fit(){var s=Math.min(1,innerWidth/DESIGN_W);var secs=stage.querySelectorAll('section');var last=secs[secs.length-1];var H=last.offsetTop+last.offsetHeight;stage.style.transform='translateX(-50%) scale('+s+')';wrap.style.height=(H*s)+'px';}
+  addEventListener('resize',fit);addEventListener('load',fit);fit();
+
+  // 滚动入场（IO + scroll 双驱动）
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('reveal');io.unobserve(e.target);}});},{threshold:0.15});
+  document.querySelectorAll('section').forEach(function(s){io.observe(s);});
+  function revealCheck(){document.querySelectorAll('section:not(.reveal)').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<innerHeight*0.85&&r.bottom>0){s.classList.add('reveal');}});}
+  addEventListener('scroll',revealCheck,{passive:true});revealCheck();
+
+  // 首屏 CTA / 深色卡链接：二级页未建设时由守卫提示（data-href 按钮）
+  [].slice.call(document.querySelectorAll('#hero [data-href]')).forEach(function(b){
+    b.addEventListener('click',function(){location.href=b.getAttribute('data-href');});
+  });
+
+  // ===== 专业群数据数字滚动（复用 UIkit useRollNumber 口径：IO .3 + rAF 1.4s easeOutCubic + 每6s重滚 + 离屏停） =====
+  (function(){
+    var nums=[].slice.call(document.querySelectorAll('#hero .cd-num'));
+    if(!nums.length){return;}
+    var targets=nums.map(function(n){return parseInt(n.getAttribute('data-target'),10);});
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var staticMode=document.documentElement.classList.contains('static');
+    var fmt=function(v){return v.toLocaleString('en-US');};
+    if(reduce||staticMode||!('IntersectionObserver' in window)){return;} // markup 已预置终值
+    nums.forEach(function(n){n.textContent='0';});
+    var raf=null,timer=null,visible=false;
+    function roll(){
+      if(raf){cancelAnimationFrame(raf);}
+      var t0=performance.now(),D=1400;
+      function step(t){
+        var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);
+        nums.forEach(function(n,i){n.textContent=fmt(Math.round(targets[i]*e));});
+        raf=p<1?requestAnimationFrame(step):null;
+      }
+      raf=requestAnimationFrame(step);
+    }
+    function stop(){
+      if(raf){cancelAnimationFrame(raf);raf=null;}
+      if(timer){clearInterval(timer);timer=null;}
+      nums.forEach(function(n,i){n.textContent=fmt(targets[i]);});
+    }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting&&!visible){visible=true;roll();timer=setInterval(roll,6000);}
+        else if(!e.isIntersecting&&visible){visible=false;stop();}
+      });
+    },{threshold:.3});
+    io.observe(document.querySelector('#hero .card-data'));
+  })();
+
+  // ===== 课程体系横向无缝轮播（左右自动滚动，悬停暂停；复制一组实现无缝循环） =====
+  (function(){
+    var row=document.getElementById('ccRow'),track=document.getElementById('ccTrack');
+    if(!row||!track){return;}
+    var set=[].slice.call(track.children);
+    set.forEach(function(n){track.appendChild(n.cloneNode(true));});
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var staticMode=document.documentElement.classList.contains('static');
+    if(reduce||staticMode){return;} // 验收/减弱动效：定格首组
+    var half=0,x=0,paused=false,last=null;
+    function measure(){half=track.children[set.length].offsetLeft-track.children[0].offsetLeft;}
+    measure();addEventListener('resize',measure);addEventListener('load',measure);
+    row.addEventListener('pointerenter',function(){paused=true;});
+    row.addEventListener('pointerleave',function(){paused=false;});
+    function loop(t){
+      if(last===null){last=t;}
+      var dt=Math.min(.05,(t-last)/1000);last=t;
+      if(!paused&&half>0){
+        x-=dt*40;
+        if(-x>=half){x+=half;}
+        track.style.transform='translateX('+x+'px)';
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  // ===== 换皮守卫：二级页（pages/*）尚未建设，拦截跳转给玻璃提示，避免演示 404 =====
+  (function(){
+    var toast=document.getElementById('wipToast'),timer=null;
+    function ping(){
+      if(!toast){return;}
+      toast.classList.add('show');
+      if(timer){clearTimeout(timer);}
+      timer=setTimeout(function(){toast.classList.remove('show');},2200);
+    }
+    document.addEventListener('click',function(e){
+      var t=e.target;
+      if(!(t instanceof Element)){return;}
+      var hit=t.closest('a[href^="pages/"]')||t.closest('[data-href^="pages/"]');
+      if(hit){e.preventDefault();e.stopPropagation();ping();}
+    },true);
+  })();
+</script>
+</body>
+</html>

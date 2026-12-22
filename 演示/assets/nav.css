@@ -1,0 +1,41 @@
+/* ===== 共享顶部导航（规格誊自 Figma 医疗器械首屏 12001:184397 头部 12001:183148） =====
+   浅色单态：透明渐变 scrim + 灰底胶囊菜单 + 白选中 pill + 浅灰用户胶囊。固定顶部，与舞台同比例缩放。 */
+@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-55-Regular.woff2") format("woff2");font-weight:400;font-display:swap;}
+@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-65-Medium.woff2") format("woff2");font-weight:500;font-display:swap;}
+@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-85-Bold.woff2") format("woff2");font-weight:700;font-display:swap;}
+@font-face{font-family:"Alibaba PuHuiTi 3.0";src:url("../../切图/fonts/PuHuiTi-900-Heavy.woff2") format("woff2");font-weight:900;font-display:swap;}
+
+/* 固定头部：1920 设计坐标，高 100，padding 12 100，顶部黑蓝 8% 渐变 scrim */
+.hdr-wrap{position:fixed;top:0;left:50%;width:1920px;z-index:90;transform-origin:top center;}
+.hdr{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;height:100px;padding:12px 100px;
+  background:linear-gradient(180deg,rgba(43,75,107,.08) 0%,rgba(43,75,107,0) 100%);}
+
+/* logo：彩色横版 404×56（含学院名） */
+.logo{display:block;width:404px;height:56px;flex:none;}
+.logo img{width:100%;height:100%;display:block;}
+
+/* 菜单胶囊：灰底 #EEF0F2 r60 pad6 gap8 */
+.nav{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px;border-radius:60px;background:#EEF0F2;}
+.nav-item{position:relative;}
+.nav-li{display:flex;align-items:center;justify-content:center;gap:4px;height:44px;padding:10px 24px;border-radius:54px;
+  font-family:"Alibaba PuHuiTi 3.0","PingFang SC","Microsoft YaHei",sans-serif;font-size:18px;line-height:1.3em;font-weight:400;
+  color:#282828;opacity:.7;text-decoration:none;white-space:nowrap;transition:opacity .25s ease,background-color .25s ease,color .25s ease;}
+.nav-li svg,.nav-li img{width:18px;height:18px;flex:none;}
+.nav-li:hover{opacity:1;}
+/* 选中=白底 r40 900 #2B2B3D 不透明 */
+.nav-li.active{background:#FFF;border-radius:40px;color:#2B2B3D;font-weight:900;opacity:1;}
+.nav-li:focus-visible{outline:2px solid rgba(0,117,250,.6);outline-offset:2px;}
+/* AI 项带立方体 icon，padding 10 18 */
+.nav-item.has-ai .nav-li{padding:10px 18px;}
+
+/* 用户胶囊：浅灰渐变 r60 pad 6 16 6 6 gap8；头像 43 + 名字 + 下caret */
+.user{display:flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:60px;
+  background:linear-gradient(188deg,#EEF0F2 0%);}
+.user .u-inner{display:flex;align-items:center;gap:10px;height:43px;}
+.user .avatar{width:43px;height:43px;border-radius:50%;border:1px solid #FFF;box-shadow:0 0 0 1px rgba(0,0,0,.1);object-fit:cover;}
+.user .u-text{display:flex;align-items:center;gap:4px;opacity:.7;}
+.user .name{font-family:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;font-size:18px;line-height:1.3em;font-weight:400;color:#282828;}
+.user .caret{width:14px;height:7px;display:block;}
+
+html.static .hdr,html.static .nav-li{transition:none !important;}
+@media (prefers-reduced-motion:reduce){.nav-li{transition:none;}}
