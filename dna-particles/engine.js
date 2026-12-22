@@ -117,6 +117,7 @@ export function createDNAHelix(container, opts={}){
     density:1, size:1, glow:1, ambient:1, zoom:1, quality:1,
     fit:'ref800', fitHeight:0.92, worldHeight:100, pixelRatioCap:2,
     overrides:{}, staticFrame:false, pauseOffscreen:true, tilt:null, tiltAngle:0,
+    canvasTransform:'',
   }, opts);
 
   const state = { rot:o.autoRotate, speed:o.speed, force:o.force, forceMode:o.forceMode,
@@ -141,6 +142,10 @@ export function createDNAHelix(container, opts={}){
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(devicePixelRatio||1, o.pixelRatioCap));
   renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;';
+  if(o.canvasTransform){
+    renderer.domElement.style.transformOrigin = 'center center';
+    renderer.domElement.style.transform = o.canvasTransform;
+  }
   if(o.orbit) renderer.domElement.style.touchAction = 'none';
   container.appendChild(renderer.domElement);
 
@@ -292,7 +297,17 @@ export function createDNAHelix(container, opts={}){
     if(!o.pointer) return;
     const r = container.getBoundingClientRect();
     if(!r.width || !r.height) return;
-    ndc.set((e.clientX-r.left)/r.width*2-1, -((e.clientY-r.top)/r.height)*2+1);
+    // 指针 → canvas 局部坐标：穿透 canvas 的 CSS transform（旋转/缩放/平移）逆矩阵
+    const cw = renderer.domElement.offsetWidth || r.width;
+    const ch = renderer.domElement.offsetHeight || r.height;
+    let lx = e.clientX - r.left, ly = e.clientY - r.top;
+    const tf = getComputedStyle(renderer.domElement).transform;
+    if(tf && tf !== 'none'){
+      const m = new DOMMatrix(tf).inverse();
+      const v = m.transformPoint(new DOMPoint(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2)));
+      lx = v.x + cw/2; ly = v.y + ch/2;
+    }
+    ndc.set(lx/cw*2-1, -(ly/ch)*2+1);
     ray.setFromCamera(ndc, camera);
     camera.getWorldDirection(plane.normal); plane.constant = 0;
     if(ray.ray.intersectPlane(plane, hit)){

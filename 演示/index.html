@@ -348,7 +348,7 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
   <!-- 2.5 玻璃跳转条（隐藏保留结构） -->
   <section id="m-links" style="display:none;top:0;height:0;"></section>
 
-  <!-- 模块：大标题全代码（含切换项）+ 新设计内容切图；标题→内容卡间距 40；JS 装配与纵向排布 -->
+哦  <!-- 模块：大标题全代码（含切换项）+ 新设计内容切图；标题→内容卡间距 40；JS 装配与纵向排布 -->
   <section id="m-gaikuang" data-mod="gaikuang"></section>
   <section id="m-zhuanye" data-mod="zhuanye"></section>
   <section id="m-kecheng" data-mod="kecheng"></section>
@@ -591,6 +591,9 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
         autoRotate:!reduce && !staticMode,   // 模型绕自身中心 Y 轴自转；相机锁定正面不可调视角
         orbit:false, zoomWheel:false, pointer:true, forceMode:'repel', force:1,
         quality:1,                // 与 Spline/独立页同粒子量
+        // 对齐设计图：canvas 整体右旋 40° + 放大 1.65× + 平移，使螺旋中心/尺寸/倾角与 hero-illustration 一致
+        canvasTransform:'translate(40px, 79.5px) rotate(40deg) scale(1.65)',
+        ambient:0.5,
         overrides:{ base:{alpha:0.9} },  // 浅底上提高骨架不透明度，保持 Spline 品红/青蓝饱和度
         staticFrame:staticMode, pauseOffscreen:!staticMode,
       });
