@@ -36,7 +36,8 @@ const SYSTEM_DEFS = [
 ];
 
 const VERT = `
-uniform float uTime,uLife,uSize,uSizeVar,uSpeed,uNoise,uGravity,uPx,uDensity,uOpacity,uMouseF,uMouseR,uRot,uGrad,uSizeEase,uEase;
+uniform float uTime,uLife,uSize,uSizeVar,uSpeed,uNoise,uGravity,uPx,uDensity,uOpacity,uMouseF,uMouseR,uRot,uGrad,uSizeEase,uEase,uSpin;
+uniform mat3 uTilt;
 uniform vec3 uMouse,uColA,uColB;
 attribute vec3 aNrm; attribute vec4 aRand;
 varying float vAlpha,vRot; varying vec3 vColor;
@@ -54,8 +55,12 @@ float easeS(float t){
 void main(){
   float age = mod(uTime + aRand.x*uLife, uLife);
   float t = age/uLife;
-  vec3 p = position;
-  p += aNrm * uSpeed * (1.0-exp(-age*1.4));
+  // 绕自身中轴（local Y）自转，再施加固定倾斜 → 旋转轴始终为 DNA 正中心
+  float cs = cos(uSpin), sn = sin(uSpin);
+  vec3 sp = vec3(cs*position.x + sn*position.z, position.y, -sn*position.x + cs*position.z);
+  vec3 p = uTilt * sp;
+  vec3 nrm = uTilt * aNrm;
+  p += nrm * uSpeed * (1.0-exp(-age*1.4));
   p += uNoise * vec3(
     sin(uTime*0.7 + aRand.y*40.0 + p.y*0.35),
     sin(uTime*0.6 + aRand.z*40.0 + p.x*0.30),
@@ -108,13 +113,18 @@ export function createDNAHelix(container, opts={}){
     assetBase:'assets/', palette:'orig', autoRotate:true, speed:ROT_RAD,
     orbit:false, zoomWheel:false, pointer:true, forceMode:'repel', force:1,
     density:1, size:1, glow:1, ambient:1, zoom:1, quality:1,
-    fit:'ref800', fitHeight:0.95, worldHeight:92, pixelRatioCap:2,
-    overrides:{}, staticFrame:false, pauseOffscreen:true,
+    fit:'ref800', fitHeight:0.92, worldHeight:96, pixelRatioCap:2,
+    overrides:{}, staticFrame:false, pauseOffscreen:true, tilt:null,
   }, opts);
 
   const state = { rot:o.autoRotate, speed:o.speed, force:o.force, forceMode:o.forceMode,
     density:o.density, size:o.size, glow:o.glow, ambient:o.ambient, zoom:o.zoom, zoomTarget:o.zoom,
-    palette:o.palette, seed:7 };
+    palette:o.palette, seed:7, spin:0 };
+
+  // 固定倾斜（Spline 发射器世界朝向）；自转绕 local Y 中轴，倾斜恒定不随旋转改变
+  const TILT = new THREE.Matrix3();
+  if(o.tilt) TILT.set(...o.tilt);
+  else TILT.set(0.39082,-0.31204,0.86596, 0.63807,0.7699,-0.01055, -0.66341,0.55667,0.5);
 
   const defs = SYSTEM_DEFS.map(d=>{
     const c = Object.assign({}, d);
@@ -139,7 +149,7 @@ export function createDNAHelix(container, opts={}){
   controls.enableRotate = !!o.orbit; controls.enableZoom = false;
   controls.rotateSpeed = 0.6;
   controls.minPolarAngle = 0.35; controls.maxPolarAngle = Math.PI-0.35;
-  controls.autoRotate = state.rot; controls.autoRotateSpeed = -state.speed/0.10472;
+  controls.autoRotate = false; // 自转由物体绕中轴完成，相机不绕世界 Y 公转
 
   const TEX = { sharp:makeSprite('sharp'), blur:makeSprite('blur') };
   let worldPos=null, worldNrm=null;
@@ -211,6 +221,7 @@ export function createDNAHelix(container, opts={}){
           uMouse:{value:new THREE.Vector3(9999,9999,9999)}, uMouseF:{value:0}, uMouseR:{value:14},
           uRot:{value:def.rot?1:0}, uGrad:{value:def.grad?1:0},
           uEase:{value:def.ease}, uSizeEase:{value:def.sizeEase},
+          uSpin:{value:0}, uTilt:{value:TILT},
           uColA:{value:new THREE.Color()}, uColB:{value:new THREE.Color()},
           uMap:{value:TEX[def.tex]||TEX.sharp}, uGlow:{value:1},
         };
@@ -266,14 +277,14 @@ export function createDNAHelix(container, opts={}){
     const t = clock.elapsedTime;
     state.zoom += (state.zoomTarget-state.zoom)*(1-Math.exp(-8*dt));
     resize();
-    controls.autoRotate = state.rot;
-    controls.autoRotateSpeed = -state.speed/0.10472;
+    if(state.rot) state.spin += state.speed*dt; // 绕中轴自转
     controls.update(dt);
     mouseNow.lerp(mouseTarget, 1-Math.exp(-2.5*dt));
     mouseOnNow += (mouseOn-mouseOnNow)*(1-Math.exp(-4*dt));
     const sign = state.forceMode==='attract' ? -1 : 1;
     for(const s of systems){
       s.uni.uTime.value = t;
+      s.uni.uSpin.value = state.spin;
       s.uni.uMouse.value.copy(mouseNow);
       s.uni.uMouseF.value = sign*state.force*mouseOnNow*(s.def.mesh?1:0.5);
     }

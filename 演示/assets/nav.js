@@ -44,15 +44,30 @@
   var reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var smoothOk=!staticMode&&!reduceMotion;
 
-  /* ---------- 舞台同比例缩放 + 锚点落点变量（头部高 100） ---------- */
+  /* ---------- 舞台同比例缩放 + 锚点落点变量（头部高 顶态100 / 下滑态80） ---------- */
   var s=1;
   function scale(){
     s=Math.min(1,innerWidth/1920);
     wrap.style.transform='translateX(-50%) scale('+s+')';
-    document.documentElement.style.setProperty('--hdr-h',(100*s)+'px');
+    var h=wrap.classList.contains('scrolled')?80:100;
+    document.documentElement.style.setProperty('--hdr-h',(h*s)+'px');
   }
   addEventListener('resize',scale);
   scale();
+
+  /* ---------- 滚动双态（顶态浅色 / 下滑白玻璃，Figma nav-li 下滑=yes） ---------- */
+  var ticking=false;
+  function onScroll(){
+    if(ticking){return;}
+    ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      wrap.classList.toggle('scrolled',scrollY>40);
+      scale();
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
 
   /* ---------- 选中态 ---------- */
   function setActive(navId){

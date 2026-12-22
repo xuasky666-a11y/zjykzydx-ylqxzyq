@@ -163,6 +163,27 @@
   #hero .dk-cta img{width:16px;height:16px;}
   #hero .dk-corner{left:1880px;top:-40px;width:40px;height:40px;}
 
+  /* ===== 模块大标题（Figma 大标题组件 2010:16845：40px 渐变标题+40 图标+切换胶囊+查看更多） ===== */
+  .mhead-cover{position:absolute;z-index:1;}
+  .mhead{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;}
+  .mhead img{position:static;}
+  .mhead .mt{display:flex;align-items:center;gap:12px;flex:none;}
+  .mhead .mt img{width:40px;height:40px;}
+  .mhead .mt h3{font-family:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;font-size:40px;line-height:1.2em;font-weight:900;letter-spacing:.01em;white-space:nowrap;
+    background:linear-gradient(27deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.6) 100%),#0075FA;-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .mhead .mswitch{flex:1;min-width:0;display:flex;justify-content:center;}
+  .mhead .mtabs{display:flex;align-items:center;gap:6px;padding:4px;background:#FFF;border-radius:64px 30px 30px 64px;}
+  .mhead .mtab{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 24px;border:0;border-radius:40px;background:none;cursor:pointer;
+    font-family:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;font-size:16px;line-height:1.2em;font-weight:500;color:#474C59;white-space:nowrap;transition:color .2s ease,background .2s ease;}
+  .mhead .mtab:hover{color:#0075FA;}
+  .mhead .mtab.on{background:radial-gradient(circle at 50% 100%,rgba(78,87,102,.9) 0%,rgba(26,36,51,.9) 100%),linear-gradient(17deg,#0075FA 0%,#1AAFFF 100%);
+    color:#FFF;font-size:17px;font-weight:900;text-shadow:0 .6px 2px rgba(0,0,0,.1);}
+  .mhead .mtab.on img{width:16px;height:16px;}
+  .mhead .mmore{flex:none;display:flex;align-items:center;gap:4px;padding:16px 20px;border-radius:40px;background:rgba(255,255,255,.9);
+    font-family:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;font-size:17px;line-height:1.2em;font-weight:400;color:#474C59;text-decoration:none;transition:background .2s ease,color .2s ease;}
+  .mhead .mmore:hover{background:#FFF;color:#0075FA;}
+  .mhead .mmore img{width:20px;height:20px;}
+
   /* ===== 换皮守卫：二级页尚未建设，点击 pages/* 链接时给玻璃提示而非 404 ===== */
   .wip-toast{position:fixed;left:50%;bottom:48px;z-index:200;transform:translate(-50%,16px);
     display:flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:80px;border:1px solid #FFF;
@@ -442,6 +463,82 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
     requestAnimationFrame(loop);
   })();
 
+  // ===== 模块大标题 retrofit：裁掉烘焙旧标题带(H=83)，插入 Figma 新大标题组件（2010:16845） =====
+  (function(){
+    var H=83;
+    var CFG=[
+      {id:'m-gaikuang',t:'专业群概况',more:'pages/zhuanye.html'},
+      {id:'m-zhuanye',t:'专业建设',tabs:['医疗器械工程技术专业','新材料与应用技术专业','康复工程技术专业','医疗器械经营与服务专业'],more:'pages/zhuanye.html'},
+      {id:'m-kecheng',t:'课程建设',tabs:['全部课程','专业基础课','专业核心课','专业选修课'],more:'pages/kecheng.html'},
+      {id:'m-dangjian',t:'党建思政中心',more:'pages/dangjian.html',split:true},
+      {id:'m-zhanting',t:'虚拟展厅',more:'pages/xuni.html'},
+      {id:'m-shuzi',t:'数字教材',more:'pages/shuzi.html'},
+      {id:'m-xuni',t:'虚拟仿真',more:'pages/xuni.html'},
+      {id:'m-shizi',t:'教师档案袋',more:'pages/dangan.html'},
+      {id:'m-shixun',t:'虚拟教研室',more:'pages/dangan.html'},
+      {id:'m-xiaoqi',t:'产教融合',more:'pages/xiaoqi.html'},
+      {id:'m-chuhai',t:'职教出海',more:'pages/chuhai.html'},
+      {id:'m-ai',t:'AI能力中心',more:'pages/ai-agent.html'}
+    ];
+    var cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+    function sampleBg(img,cb){
+      function run(){
+        try{
+          cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+          cx.drawImage(img,0,0);
+          var d=cx.getImageData(3,3,1,1).data;
+          cb(d[3]===0?'transparent':'rgb('+d[0]+','+d[1]+','+d[2]+')');
+        }catch(e){cb('transparent');}
+      }
+      if(img.complete&&img.naturalWidth){run();}else{img.addEventListener('load',run,{once:true});}
+    }
+    function headHTML(c){
+      var h='<span class="mt"><img src="../切图/hero/mhead-icon.svg" alt=""><h3>'+c.t+'</h3></span>';
+      if(c.tabs){
+        h+='<span class="mswitch"><span class="mtabs">'+c.tabs.map(function(t,i){
+          return '<button type="button" class="mtab'+(i===0?' on':'')+'">'+(i===0?'<img src="../切图/hero/mhead-tab-icon.svg" alt="">':'')+t+'</button>';
+        }).join('')+'</span></span>';
+      }else{h+='<span class="mswitch"></span>';}
+      h+='<a class="mmore" href="'+c.more+'"><span>查看更多</span><img src="../切图/hero/mhead-arrow.svg" alt=""></a>';
+      return h;
+    }
+    CFG.forEach(function(c){
+      var sec=document.getElementById(c.id);
+      if(!sec){return;}
+      var img=sec.querySelector('img');
+      if(!img){return;}
+      var head=document.createElement('div');
+      head.className='mhead';
+      head.innerHTML=headHTML(c);
+      if(c.split){
+        // 党建：标题本就独立切片，移除后直接放新大标题（容器已在 y83）
+        img.remove();
+        head.style.cssText='left:120px;top:0px;width:1680px;height:'+H+'px;';
+        sec.appendChild(head);
+        return;
+      }
+      var L=parseFloat(img.style.left)||0, T=parseFloat(img.style.top)||0,
+          W=parseFloat(img.style.width), Ht=parseFloat(img.style.height);
+      var cover=document.createElement('div');
+      cover.className='mhead-cover';
+      cover.style.cssText='left:'+L+'px;top:'+T+'px;width:'+W+'px;height:'+H+'px;';
+      var wrap=document.createElement('div');
+      wrap.style.cssText='position:absolute;overflow:hidden;left:'+L+'px;top:'+(T+H)+'px;width:'+W+'px;height:'+(Ht-H)+'px;';
+      img.style.left='0px';img.style.top=(-H)+'px';
+      wrap.appendChild(img);
+      sec.appendChild(cover);sec.appendChild(wrap);
+      head.style.cssText='left:120px;top:'+T+'px;width:1680px;height:'+H+'px;';
+      sec.appendChild(head);
+      sampleBg(img,function(bg){cover.style.background=bg;});
+    });
+    // 切换胶囊联动
+    document.addEventListener('click',function(e){
+      var b=e.target.closest('.mhead .mtab');
+      if(!b){return;}
+      [].slice.call(b.parentNode.children).forEach(function(x){x.classList.toggle('on',x===b);});
+    });
+  })();
+
   // ===== 换皮守卫：二级页（pages/*）尚未建设，拦截跳转给玻璃提示，避免演示 404 =====
   (function(){
     var toast=document.getElementById('wipToast'),timer=null;
@@ -478,17 +575,14 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
       var mod = await import('../dna-particles/engine.js');
       var helix = mod.createDNAHelix(host, {
         assetBase:'../dna-particles/assets/',
-        palette:'hero',
-        fit:'height', fitHeight:1.0, worldHeight:92,
-        autoRotate:!reduce && !staticMode,
+        palette:'orig',           // 与 Spline 原场景同色（品红/青蓝线性真值）
+        fit:'height', fitHeight:0.92, worldHeight:96,  // 留边距，顶部/底部不裁切
+        autoRotate:!reduce && !staticMode,   // 绕 DNA 自身中轴自转（含固定倾斜）
         orbit:false, zoomWheel:false, pointer:true, forceMode:'repel', force:1,
-        quality:0.8, ambient:0.5,
-        overrides:{ base:{alpha:0.95}, ambDots:{alpha:0.3}, ambHelix:{alpha:0.5}, ambSquig:{alpha:0.25} },
+        quality:1,                // 与 Spline/独立页同粒子量
         staticFrame:staticMode, pauseOffscreen:!staticMode,
       });
       await helix.ready;
-      helix.controls.target.x = 20; // 略偏左，落在首屏左上区域
-      helix.controls.target.y = -4;
       helix.resize();
       hero.classList.add('has-live');
       window.__heroDNA = helix;
