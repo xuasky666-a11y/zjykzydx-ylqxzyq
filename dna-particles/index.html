@@ -19,8 +19,7 @@
     font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
   }
   #stage{position:fixed;inset:0;}
-  #stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;}
-  #stage canvas:active{cursor:grabbing;}
+  #stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:default;}
   #stage::before{content:"";position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(120% 90% at 42% 46%, rgba(255,51,139,.045), rgba(29,29,26,0) 62%);}
 
@@ -76,6 +75,11 @@
   select{width:100%;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);
     color:var(--ink);font-size:12px;padding:0 10px;font-family:inherit;cursor:pointer;}
   select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+  .numrow{display:flex;gap:6px;margin:-4px 0 12px;}
+  .numrow[hidden]{display:none;}
+  .numrow input{flex:1;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);
+    color:var(--cyan);font-size:12px;font-family:inherit;padding:0 6px;text-align:center;font-variant-numeric:tabular-nums;}
+  .numrow input:focus-visible{outline:2px solid var(--cyan);outline-offset:1px;}
   .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
   .btns button{height:34px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-family:inherit;
     font-size:12px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.06);
@@ -130,7 +134,7 @@
 
 <div id="stats">粒子 <b id="stCount">—</b> · <b id="stFps">—</b> FPS</div>
 <div id="hints">
-  <span><b>拖拽</b> 旋转视角</span><span><b>滚轮</b> 缩放</span><span><b>指针</b> 扰动粒子</span>
+  <span><b>滚轮</b> 缩放</span><span><b>指针</b> 扰动粒子</span><span><b>视角</b> 锁定正面</span>
 </div>
 
 <aside id="panel" aria-label="粒子参数控制面板">
@@ -141,6 +145,32 @@
       <div class="switchrow"><label for="swRot">自动旋转</label><span class="sw"><input type="checkbox" id="swRot" checked><i></i></span></div>
       <div class="row"><div class="lab"><label for="rSpeed">旋转速度</label><output id="oSpeed">0.21 rad/s</output></div>
         <input type="range" id="rSpeed" min="0" max="0.6" step="0.01" value="0.21"></div>
+      <div class="row"><div class="lab"><label for="selAxis">旋转轴（运动方向）</label></div>
+        <select id="selAxis">
+          <option value="y" selected>Y 轴 · 螺旋中轴</option>
+          <option value="x">X 轴</option>
+          <option value="z">Z 轴</option>
+          <option value="custom">自定义轴向量</option>
+        </select></div>
+      <div class="numrow" id="axisRow" hidden>
+        <input type="number" id="axX" value="0" step="0.1" aria-label="轴向量 X">
+        <input type="number" id="axY" value="1" step="0.1" aria-label="轴向量 Y">
+        <input type="number" id="axZ" value="0" step="0.1" aria-label="轴向量 Z">
+      </div>
+      <div class="row"><div class="lab"><label for="selPivot">旋转轴心（重心）</label></div>
+        <select id="selPivot">
+          <option value="centroid" selected>质心</option>
+          <option value="bbox">包围盒中心</option>
+          <option value="origin">物体原点</option>
+          <option value="view">画面中心</option>
+          <option value="custom">自定义点</option>
+        </select></div>
+      <div class="numrow" id="pivotRow" hidden>
+        <input type="number" id="pvX" value="0" step="1" aria-label="轴心 X">
+        <input type="number" id="pvY" value="0" step="1" aria-label="轴心 Y">
+        <input type="number" id="pvZ" value="0" step="1" aria-label="轴心 Z">
+      </div>
+      <div class="switchrow"><label for="swReverse">反向旋转</label><span class="sw"><input type="checkbox" id="swReverse"><i></i></span></div>
       <div class="row"><div class="lab"><label for="rForce">鼠标斥力</label><output id="oForce">1.00×</output></div>
         <input type="range" id="rForce" min="0" max="2" step="0.05" value="1"></div>
       <div class="switchrow"><label for="swAttract">吸附模式（默认排斥）</label><span class="sw"><input type="checkbox" id="swAttract"><i></i></span></div>
@@ -202,14 +232,17 @@ let helix;
 try {
   helix = createDNAHelix(stage, {
     assetBase:'assets/', palette:'orig',
-    orbit:true, zoomWheel:true, pointer:true, forceMode:'repel',
-    autoRotate:!reduced, fit:'height', fitHeight:0.92, worldHeight:112, pauseOffscreen:false,
+    orbit:false, zoomWheel:true, pointer:true, forceMode:'repel',
+    autoRotate:!reduced, fit:'height', fitHeight:0.92, worldHeight:100, pauseOffscreen:false,
   });
 } catch(e){ fail('当前环境不支持 WebGL，无法渲染粒子场景。'); throw e; }
 window.__dbg = helix;
 
 const ui = { rSpeed:$('rSpeed'), rForce:$('rForce'), rDensity:$('rDensity'), rSize:$('rSize'), rGlow:$('rGlow'),
-  rAmb:$('rAmb'), rZoom:$('rZoom'), swRot:$('swRot'), swAttract:$('swAttract'), selPal:$('selPal') };
+  rAmb:$('rAmb'), rZoom:$('rZoom'), swRot:$('swRot'), swAttract:$('swAttract'),
+  swReverse:$('swReverse'), selPal:$('selPal'), selAxis:$('selAxis'), selPivot:$('selPivot'),
+  axX:$('axX'), axY:$('axY'), axZ:$('axZ'), pvX:$('pvX'), pvY:$('pvY'), pvZ:$('pvZ'),
+  axisRow:$('axisRow'), pivotRow:$('pivotRow') };
 function fill(el){ const min=+el.min, max=+el.max, v=+el.value; el.style.setProperty('--fill', ((v-min)/(max-min)*100)+'%'); }
 function syncOut(){
   $('oSpeed').textContent = (+ui.rSpeed.value).toFixed(2)+' rad/s';
@@ -221,6 +254,21 @@ function syncOut(){
   $('oZoom').textContent = (+ui.rZoom.value).toFixed(2)+'×';
   [ui.rSpeed,ui.rForce,ui.rDensity,ui.rSize,ui.rGlow,ui.rAmb,ui.rZoom].forEach(fill);
 }
+function axisVec(){ return [+ui.axX.value||0, +ui.axY.value||0, +ui.axZ.value||0]; }
+function pivotVec(){ return [+ui.pvX.value||0, +ui.pvY.value||0, +ui.pvZ.value||0]; }
+function applyAxis(){
+  ui.axisRow.hidden = ui.selAxis.value!=='custom';
+  helix.setSpinAxis(ui.selAxis.value==='custom' ? axisVec() : ui.selAxis.value);
+}
+function applyPivot(){
+  ui.pivotRow.hidden = ui.selPivot.value!=='custom';
+  helix.setPivot(ui.selPivot.value, pivotVec());
+}
+ui.selAxis.addEventListener('change', applyAxis);
+ui.selPivot.addEventListener('change', applyPivot);
+[ui.axX,ui.axY,ui.axZ].forEach(el=>el.addEventListener('input', ()=>{ if(ui.selAxis.value==='custom') helix.setSpinAxis(axisVec()); }));
+[ui.pvX,ui.pvY,ui.pvZ].forEach(el=>el.addEventListener('input', ()=>{ if(ui.selPivot.value==='custom') helix.setPivot('custom', pivotVec()); }));
+ui.swReverse.addEventListener('change', ()=>{ helix.setSpinSign(ui.swReverse.checked?-1:1); });
 ui.rSpeed.addEventListener('input', ()=>{ helix.setSpeed(+ui.rSpeed.value); syncOut(); });
 ui.rForce.addEventListener('input', ()=>{ helix.setForce(+ui.rForce.value); syncOut(); });
 ui.rDensity.addEventListener('input', ()=>{ helix.setDensity(+ui.rDensity.value); syncOut(); });

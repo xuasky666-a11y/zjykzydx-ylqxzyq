@@ -115,8 +115,8 @@ export function createDNAHelix(container, opts={}){
     assetBase:'assets/', palette:'orig', autoRotate:true, speed:ROT_RAD,
     orbit:false, zoomWheel:false, pointer:true, forceMode:'repel', force:1,
     density:1, size:1, glow:1, ambient:1, zoom:1, quality:1,
-    fit:'ref800', fitHeight:0.92, worldHeight:112, pixelRatioCap:2,
-    overrides:{}, staticFrame:false, pauseOffscreen:true, tilt:null, tiltAngle:-0.44,
+    fit:'ref800', fitHeight:0.92, worldHeight:100, pixelRatioCap:2,
+    overrides:{}, staticFrame:false, pauseOffscreen:true, tilt:null, tiltAngle:0,
   }, opts);
 
   const state = { rot:o.autoRotate, speed:o.speed, force:o.force, forceMode:o.forceMode,
@@ -124,8 +124,8 @@ export function createDNAHelix(container, opts={}){
     palette:o.palette, seed:7, spin:0,
     spinAxis:[0,1,0], spinSign:1, pivotMode:'centroid', pivotCustom:[0,0,0] };
 
-  // 资产已把螺旋中轴对齐到 local Y 并居中；自转绕 Y = 绕 DNA 正中心中轴。
-  // uTilt 为固定屏幕倾斜（默认 -25°，顶部右倾），不随自转改变。
+  // 资产已把螺旋中轴对齐到 local Y 并居中；自转绕 Y = 绕 DNA 正中心中轴（模型自转，非相机公转）。
+  // uTilt 默认 0 = 竖直垂直画面；相机锁定正面，不提供视角旋转。
   const TILT = new THREE.Matrix3();
   if(o.tilt) TILT.set(...o.tilt);
   else { const a=o.tiltAngle, c=Math.cos(a), s=Math.sin(a); TILT.set(c,-s,0, s,c,0, 0,0,1); }
@@ -348,10 +348,11 @@ export function createDNAHelix(container, opts={}){
   else addEventListener('resize', ()=>{ lastW=0; resize(); });
 
   const ready = (async ()=>{
+    const V = '?v=20261222c'; // 资产版本号：几何重烘焙后递增，避免启发式缓存旧数据
     const [pb, nb, dna] = await Promise.all([
-      fetch(o.assetBase+'dna_surface.bin').then(r=>{ if(!r.ok) throw new Error('bin'); return r.arrayBuffer(); }),
-      fetch(o.assetBase+'dna_surface_nrm.bin').then(r=>{ if(!r.ok) throw new Error('nrm'); return r.arrayBuffer(); }),
-      new Promise((res,rej)=>{ new THREE.TextureLoader().load(o.assetBase+'dna_sprite.png', res, undefined, rej); }),
+      fetch(o.assetBase+'dna_surface.bin'+V, {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('bin'); return r.arrayBuffer(); }),
+      fetch(o.assetBase+'dna_surface_nrm.bin'+V, {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error('nrm'); return r.arrayBuffer(); }),
+      new Promise((res,rej)=>{ new THREE.TextureLoader().load(o.assetBase+'dna_sprite.png'+V, res, undefined, rej); }),
     ]);
     worldPos = new Float32Array(pb); worldNrm = new Float32Array(nb);
     dna.colorSpace = THREE.SRGBColorSpace; TEX.dna = dna;
