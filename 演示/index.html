@@ -78,41 +78,40 @@
   #hero .cta-vdiv{width:1px;height:24px;background:rgba(0,0,0,.3);}
   #hero .logo-small{width:228.08px;height:48px;}
 
-  /* 首屏左：专业群构成节点浮卡 P1-P4（3 职业本科 + 1 高职专科）；圆形 Icon 点击展开/收起，配图严格 containment 于卡内 */
+  /* 首屏左：专业群构成节点浮卡 P1-P4（Figma 12001:184397 更新稿）；圆形 Icon 点击展开/收起(白收黑展)，配图 containment 于卡右下 100×100 */
   #hero .pgroup{position:absolute;}
-  #hero .p1-group{left:63.19px;top:107.05px;width:292.87px;height:125px;}
+  #hero .p1-group{left:93.19px;top:100.05px;width:292.87px;height:125px;}
   #hero .p2-group{left:539.71px;top:273.44px;width:262.44px;height:151.56px;}
-  #hero .p3-group{left:520px;top:20px;width:262.44px;height:151.56px;}
-  #hero .p4-group{left:60px;top:330px;width:292.87px;height:125px;}
-  /* 卡面：overflow hidden 保证配图不溢出；收起=淡出+缩放不占交互 */
-  #hero .pcard{position:absolute;left:0;top:0;width:210px;height:125px;display:flex;overflow:hidden;
-    border:1.6px solid #FFF;border-radius:24px;text-decoration:none;cursor:pointer;
+  #hero .p3-group{left:15.17px;top:285.94px;width:292.87px;height:125px;}
+  #hero .p4-group{left:466.12px;top:89.09px;width:292.87px;height:125px;}
+  #hero .pcard{position:absolute;left:0;top:0;width:189px;height:125px;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+    background:linear-gradient(180deg,#F0F5FA 0%,#E1E7ED 100%);border:1.6px solid #FFF;border-radius:24px;text-decoration:none;cursor:pointer;
     opacity:0;transform:scale(.92) translateY(6px);pointer-events:none;
     transition:opacity .35s ease,transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease;}
   #hero .pgroup.open .pcard{opacity:1;transform:none;pointer-events:auto;}
   #hero .pcard:hover{box-shadow:0 10px 26px rgba(30,60,120,.14);}
-  #hero .p1-group .pcard{background:#E1E4F5;}
-  #hero .p2-group .pcard{left:73.44px;background:#DCEBFA;}
-  #hero .p3-group .pcard{left:73.44px;background:#E0F0FA;}
-  #hero .p4-group .pcard{background:#EAE6F9;}
-  #hero .ptext{flex:1;min-width:0;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1;}
-  #hero .pimg{width:50px;flex:none;align-self:stretch;object-fit:cover;pointer-events:none;}
-  #hero .pimg.contain{object-fit:contain;padding:4px;}
-  #hero .phead{display:flex;align-items:center;gap:6px;}
-  #hero .phead span{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:18px;line-height:1.2em;font-weight:900;color:#333;white-space:nowrap;}
-  #hero .pname{display:flex;flex-direction:column;gap:3px;min-width:0;}
-  #hero .pname .cn{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:14px;line-height:1.25em;font-weight:900;color:#30A0EF;}
-  #hero .pname .en{font-family:"Inter","PingFang SC",sans-serif;font-size:10px;line-height:1.3em;font-weight:400;color:#666;}
+  #hero .p2-group .pcard{left:73.44px;}
+  #hero .pname{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;z-index:1;}
+  #hero .pname .cn{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:18px;line-height:1.2em;font-weight:900;color:#333;}
+  #hero .pname .en{font-family:"Inter","D-DIN Exp","PingFang SC",sans-serif;font-size:12px;line-height:1.3em;font-weight:400;color:#666;text-transform:capitalize;}
+  #hero .plabel{display:flex;align-items:center;gap:8px;position:relative;z-index:1;}
+  #hero .plabel span{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:16px;line-height:1.2em;font-weight:900;color:#30A0EF;white-space:nowrap;}
+  #hero .pimgwrap{position:absolute;right:0;bottom:0;width:100px;height:100px;overflow:hidden;pointer-events:none;
+    background:radial-gradient(circle at 100% 100%,rgba(115,115,115,0) 0%,rgba(217,217,217,1) 65%);}
+  #hero .pimgwrap img{position:absolute;}
+  #hero .p1-group .pimgwrap img{left:21.63px;top:22.45px;width:116.63px;height:116.63px;}
+  #hero .p2-group .pimgwrap .pa{left:24.53px;top:11.94px;width:104.2px;height:104.2px;}
+  #hero .p2-group .pimgwrap .pb{left:-1.4px;top:35.37px;width:97.26px;height:114.5px;}
+  #hero .p3-group .pimgwrap img{left:19px;top:7px;width:102.49px;height:113.6px;}
+  #hero .p4-group .pimgwrap img{left:0;top:0;width:100px;height:100px;object-fit:cover;}
   /* 连线 + 节点 Icon：白=收起 / 黑=展开 */
   #hero .pconn{position:absolute;}
-  #hero .p1-conn{left:210px;top:25.67px;width:110.77px;height:63.24px;}
+  #hero .p1-conn,#hero .p3-conn,#hero .p4-conn{left:182.11px;top:25.67px;width:110.77px;height:63.24px;}
   #hero .p2-conn{left:0;top:80.81px;width:79.44px;height:70.75px;}
-  #hero .p3-conn{left:-79.44px;top:44.81px;width:79.44px;height:70.75px;}
-  #hero .p4-conn{left:210px;top:25.67px;width:110.77px;height:63.24px;}
   #hero .pconn .line{position:absolute;opacity:0;transition:opacity .3s ease;}
   #hero .pgroup.open .pconn .line{opacity:1;}
-  #hero .p1-conn .line,#hero .p4-conn .line{left:6px;top:6px;width:73.49px;height:24.74px;}
-  #hero .p2-conn .line,#hero .p3-conn .line{left:27.49px;top:6px;width:47.65px;height:37.33px;}
+  #hero .p1-conn .line,#hero .p3-conn .line,#hero .p4-conn .line{left:6px;top:6px;width:73.49px;height:24.74px;}
+  #hero .p2-conn .line{left:27.49px;top:6px;width:47.65px;height:37.33px;}
   #hero .pconn .pill{position:absolute;display:flex;align-items:center;justify-content:center;border:0;border-radius:35px;cursor:pointer;
     background:#FFF;box-shadow:0 4px 14px rgba(30,60,120,.12);transition:background .25s ease,transform .15s ease,box-shadow .25s ease;}
   #hero .pconn .pill:hover{transform:scale(1.08);}
@@ -121,14 +120,13 @@
   #hero .pconn .pill img{width:21px;height:21px;transition:filter .25s ease;}
   #hero .pgroup.open .pconn .pill{background:linear-gradient(135deg,#222126 38%,#44424D 86%);}
   #hero .pgroup.open .pconn .pill img{filter:invert(1);}
-  #hero .p1-conn .pill,#hero .p4-conn .pill{left:68.77px;top:21.24px;padding:10.5px;}
-  #hero .p2-conn .pill,#hero .p3-conn .pill{left:0;top:30.75px;padding:10px;border-radius:33.33px;}
+  #hero .p1-conn .pill,#hero .p3-conn .pill,#hero .p4-conn .pill{left:68.77px;top:21.24px;padding:10.5px;}
+  #hero .p2-conn .pill{left:0;top:30.75px;padding:10px;border-radius:33.33px;}
+  #hero .p2-conn .pill img{width:20px;height:20px;}
   #hero .pconn .dotw{position:absolute;width:12px;height:12px;border-radius:50%;background:#FFF;opacity:0;transition:opacity .3s ease;}
   #hero .pgroup.open .pconn .dotw{opacity:1;}
-  #hero .p1-conn .dotw,#hero .p4-conn .dotw{left:0;top:0;}
-  #hero .p2-conn .dotw,#hero .p3-conn .dotw{left:67.44px;top:0;}
-  #hero .chat-chip{position:absolute;left:760px;top:180px;padding:7.5px;border-radius:25px;background:#FFF;opacity:.8;}
-  #hero .chat-chip img{width:15px;height:15px;}
+  #hero .p1-conn .dotw,#hero .p3-conn .dotw,#hero .p4-conn .dotw{left:0;top:0;}
+  #hero .p2-conn .dotw{left:67.44px;top:0;}
   @media (prefers-reduced-motion:reduce){#hero .pcard,#hero .pconn .pill,#hero .pconn .line,#hero .pconn .dotw{transition:none;}}
 
   /* 首屏底部三卡 */
@@ -231,11 +229,9 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
           <img class="hero-illus" src="../切图/hero/hero-illustration.png" alt="">
           <div class="pgroup p1-group open">
             <a class="pcard" href="pages/zhuanye.html#zy-1" aria-label="核心专业 医疗器械工程技术">
-              <span class="ptext">
-                <span class="phead"><span>核心专业</span><span>P1</span></span>
-                <span class="pname"><span class="cn">医疗器械工程技术</span><span class="en">Medical Device Engineering Technology</span></span>
-              </span>
-              <img class="pimg contain" src="../切图/hero/hero-p1-mol.png" alt="">
+              <span class="pname"><span class="cn">医疗器械工程技术</span><span class="en">medical device engineering</span></span>
+              <span class="plabel"><span>核心专业</span><span>P1</span></span>
+              <span class="pimgwrap"><img src="../切图/hero/hero-p1-mol.png" alt=""></span>
             </a>
             <span class="pconn p1-conn">
               <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
@@ -245,11 +241,9 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
           </div>
           <div class="pgroup p2-group">
             <a class="pcard" href="pages/zhuanye.html#zy-2" aria-label="组成专业 新材料与应用技术">
-              <span class="ptext">
-                <span class="phead"><span>组成专业</span><span>P2</span></span>
-                <span class="pname"><span class="cn">新材料与应用技术</span><span class="en">New Materials &amp; Application Technology</span></span>
-              </span>
-              <img class="pimg" src="../切图/hero/hero-p2-b.png" alt="">
+              <span class="pname"><span class="cn">新材料与应用技术</span><span class="en">materials and application</span></span>
+              <span class="plabel"><span>组成专业</span><span>P2</span></span>
+              <span class="pimgwrap"><img class="pa" src="../切图/hero/hero-p2-a.png" alt=""><img class="pb" src="../切图/hero/hero-p2-b.png" alt=""></span>
             </a>
             <span class="pconn p2-conn">
               <img class="line" src="../切图/hero/hero-p2-line.svg" alt="">
@@ -259,33 +253,28 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
           </div>
           <div class="pgroup p3-group">
             <a class="pcard" href="pages/zhuanye.html#zy-3" aria-label="组成专业 康复工程技术">
-              <span class="ptext">
-                <span class="phead"><span>组成专业</span><span>P3</span></span>
-                <span class="pname"><span class="cn">康复工程技术</span><span class="en">Rehabilitation Engineering Technology</span></span>
-              </span>
-              <img class="pimg" src="../切图/hero/hero-course-3.png" alt="">
+              <span class="pname"><span class="cn">康复工程技术</span><span class="en">rehabilitation engineering</span></span>
+              <span class="plabel"><span>组成专业</span><span>P3</span></span>
+              <span class="pimgwrap"><img src="../切图/hero/hero-p3-rehab.png" alt=""></span>
             </a>
             <span class="pconn p3-conn">
-              <img class="line" src="../切图/hero/hero-p2-line.svg" alt="">
-              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 康复工程技术 专业卡片"><img src="../切图/hero/icon-book.svg" alt=""></button>
+              <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
+              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 康复工程技术 专业卡片"><img src="../切图/hero/icon-rate.svg" alt=""></button>
               <span class="dotw"></span>
             </span>
           </div>
           <div class="pgroup p4-group">
             <a class="pcard" href="pages/zhuanye.html#zy-4" aria-label="组成专业 医疗器械经营与服务（高职专科）">
-              <span class="ptext">
-                <span class="phead"><span>组成专业</span><span>P4</span></span>
-                <span class="pname"><span class="cn">医疗器械经营与服务</span><span class="en">Medical Device Operation &amp; Services</span></span>
-              </span>
-              <img class="pimg" src="../切图/hero/hero-course-2.png" alt="">
+              <span class="pname"><span class="cn">医疗器械经营与服务</span><span class="en">operation and services</span></span>
+              <span class="plabel"><span>组成专业</span><span>P4</span></span>
+              <span class="pimgwrap"><img src="../切图/hero/hero-course-2.png" alt=""></span>
             </a>
             <span class="pconn p4-conn">
               <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
-              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 医疗器械经营与服务 专业卡片"><img src="../切图/hero/icon-class.svg" alt=""></button>
+              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 医疗器械经营与服务 专业卡片"><img src="../切图/hero/icon-lab.svg" alt=""></button>
               <span class="dotw"></span>
             </span>
           </div>
-          <span class="chat-chip"><img src="../切图/hero/icon-chat.svg" alt=""></span>
         </div>
         <div class="hero-right">
           <div class="hero-titles">
@@ -307,14 +296,14 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
           <div class="hcard-head"><h3>专业群数据</h3><span class="cd-arrow"><img src="../切图/hero/icon-arrow-14.svg" alt=""></span></div>
           <div class="cd-grid">
             <div class="cd-row">
-              <div class="cd-cell"><span class="lab">群内专业数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="128">128</span><span class="cd-unit">门</span></span><span class="cd-orb"><img src="../切图/hero/icon-class.svg" alt=""></span></span></div>
+              <div class="cd-cell"><span class="lab">群内专业数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="4">4</span><span class="cd-unit">个</span></span><span class="cd-orb"><img src="../切图/hero/icon-class.svg" alt=""></span></span></div>
               <span class="cd-vdiv"></span>
               <div class="cd-cell"><span class="lab">课程数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="13">13</span><span class="cd-unit">个</span></span><span class="cd-orb"><img src="../切图/hero/icon-face.svg" alt=""></span></span></div>
             </div>
             <div class="cd-row last">
               <div class="cd-cell"><span class="lab">数字教材数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="9">9</span><span class="cd-unit">个</span></span><span class="cd-orb"><img src="../切图/hero/icon-feedback.svg" alt=""></span></span></div>
               <span class="cd-vdiv"></span>
-              <div class="cd-cell"><span class="lab">专业师资数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="45">45</span><span class="cd-unit"></span></span><span class="cd-orb"><img src="../切图/hero/icon-graph-18.svg" alt=""></span></span></div>
+              <div class="cd-cell"><span class="lab">专业师资数</span><span class="cd-valrow"><span class="cd-val"><span class="cd-num" data-target="37">37</span><span class="cd-unit"></span></span><span class="cd-orb"><img src="../切图/hero/icon-graph-18.svg" alt=""></span></span></div>
             </div>
           </div>
         </div>
@@ -324,19 +313,18 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
           </div>
           <div class="cc-row" id="ccRow">
             <div class="cc-track" id="ccTrack">
-              <div class="li"><img class="li-img" src="../切图/hero/hero-course-1.png" alt=""><div class="li-mask"><span class="t">人体解剖生理学</span><span class="s">讲师：张文杰</span></div></div>
-              <div class="li"><img class="li-img" src="../切图/hero/hero-course-2.png" alt=""><div class="li-mask"><span class="t">智能医学仪器原理与设计</span><span class="s">讲师：张文杰</span></div></div>
-              <div class="li"><img class="li-img" src="../切图/hero/hero-course-3.png" alt=""><div class="li-mask"><span class="t">医疗器械检测技术</span><span class="s">讲师：张文杰</span></div></div>
-              <div class="li"><img class="li-img" src="../切图/hero/hero-course-4.png" alt=""><div class="li-mask"><span class="t">机械设计与制造</span><span class="s">讲师：张文杰</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-1.png" alt=""><div class="li-mask"><span class="t">人体解剖生理学</span><span class="s">开课：医疗器械学院</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-2.png" alt=""><div class="li-mask"><span class="t">智能医学仪器原理与设计</span><span class="s">开课：医疗器械工程教研室</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-3.png" alt=""><div class="li-mask"><span class="t">医疗器械检测技术</span><span class="s">开课：医疗器械工程教研室</span></div></div>
+              <div class="li"><img class="li-img" src="../切图/hero/hero-course-4.png" alt=""><div class="li-mask"><span class="t">机械设计与制造</span><span class="s">开课：医疗器械学院</span></div></div>
             </div>
           </div>
         </div>
         <div class="card-dark">
           <img class="dk-robot" src="../切图/hero/hero-robot.png" alt="">
           <div class="dk-col">
-            <h3>医疗器械专业</h3>
-            <p class="dk-desc">面向医疗仪器设备及器械制造行业的仪器仪表工程技术人员、医学设备管理工程技术人员、质量管理工程技术人员等职业，能够从事医疗器械技术支持与服务、产品开发、注册与质量管理等工作的高层次技术技能人才。
-本专业培养理想信念坚定，德、智、体、美、劳全面发展，具有一定的科学文化水平，良好的人文素养、医药道德和创新意识，精益求精的工匠精神，较强的就业能力和可持续发展的能力，熟悉法律法规和标准，掌握较为系统的医疗器械工程技术基础理论知识，具有较为复杂的技术应用、工程实践及管理实施能力，面向医疗仪器设备及器械制造行业的仪器仪表工程技术人员、医学设备管理工程技术人员、质量管理工程技术人员等职业，能够从事医疗器械技术支持与服务、产品开发、注册与质量管理等工作的高层次技术技能人才。</p>
+            <h3>医疗器械工程技术专业</h3>
+            <p class="dk-desc">本专业培养理想信念坚定，德、智、体、美、劳全面发展，具有一定的科学文化水平，良好的人文素养、医药道德和创新意识，精益求精的工匠精神，较强的就业能力和可持续发展的能力，熟悉法律法规和标准，掌握较为系统的医疗器械工程技术基础理论知识，具有较为复杂的技术应用、工程实践及管理实施能力，面向医疗仪器设备及器械制造行业的仪器仪表工程技术人员、医学设备管理工程技术人员、质量管理工程技术人员等职业，能够从事医疗器械技术支持与服务、产品开发、注册与质量管理等工作的高层次技术技能人才。</p>
             <a class="dk-cta" href="pages/zhuanye.html"><span>点击查看</span><img src="../切图/hero/icon-arrow-right-blue.svg" alt=""></a>
           </div>
         </div>
@@ -348,7 +336,7 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
   <!-- 2.5 玻璃跳转条（隐藏保留结构） -->
   <section id="m-links" style="display:none;top:0;height:0;"></section>
 
-哦  <!-- 模块：大标题全代码（含切换项）+ 新设计内容切图；标题→内容卡间距 40；JS 装配与纵向排布 -->
+  <!-- 模块：大标题全代码（含切换项）+ 新设计内容切图；标题→内容卡间距 40；JS 装配与纵向排布 -->
   <section id="m-gaikuang" data-mod="gaikuang"></section>
   <section id="m-zhuanye" data-mod="zhuanye"></section>
   <section id="m-kecheng" data-mod="kecheng"></section>
