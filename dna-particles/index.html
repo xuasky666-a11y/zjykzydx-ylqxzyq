@@ -107,6 +107,8 @@
   .btns button.primary{grid-column:1/-1;background:linear-gradient(92deg,rgba(255,51,139,.9),rgba(48,206,252,.9));border:0;color:#101010;}
   .btns button.primary:hover{filter:brightness(1.1);}
   .btns button.home{grid-column:1/-1;}
+  .saveinfo{margin:-2px 0 4px;font-size:10.5px;line-height:1.6;color:var(--ink-3);letter-spacing:.02em;}
+  .saveinfo b{color:var(--cyan);font-weight:600;font-variant-numeric:tabular-nums;}
   .btns button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
 
   #hints{position:fixed;left:28px;bottom:24px;z-index:5;display:flex;gap:8px;pointer-events:none;}
@@ -227,6 +229,7 @@
           <option value="transparent">透明（无底色）</option>
           <option value="dark">深色</option>
         </select></div>
+      <p class="saveinfo" id="saveInfo">配置保存在本机浏览器，关闭重开仍生效</p>
     </div>
     <div class="grp">
       <h3>视角</h3>
@@ -237,6 +240,7 @@
         <button id="bSeed" type="button">随机种子</button>
         <button id="bShot" type="button" class="primary">导出当前画面 PNG</button>
         <button id="bHome" type="button" class="home">返回前台首页</button>
+        <button id="bDefault" type="button" class="home">恢复默认设置</button>
       </div>
     </div>
   </div>
@@ -255,7 +259,7 @@
 </script>
 <script type="module">
 import { createDNAHelix } from './engine.js';
-import { load, save, subscribe } from './store.js';
+import { load, save, subscribe, reset, savedAt } from './store.js';
 
 const $ = id=>document.getElementById(id);
 const stage = $('stage');
@@ -275,7 +279,13 @@ try {
 } catch(e){ fail('当前环境不支持 WebGL，无法渲染粒子场景。'); throw e; }
 window.__dbg = helix;
 // 预览台改动 → 共享存储 → 前台实时联动（sync 关闭时仅本页）
-function push(patch){ cfg = Object.assign(cfg, patch); if(syncOn) save(patch); }
+function push(patch){ cfg = Object.assign(cfg, patch); if(syncOn) save(patch); saveInfo(); }
+function saveInfo(){
+  const t = savedAt();
+  $('saveInfo').innerHTML = t
+    ? '已保存到本机浏览器 · <b>'+new Date(t).toLocaleTimeString('zh-CN',{hour12:false})+'</b> · 关闭重开仍生效'
+    : '当前为默认配置 · 改动后自动保存到本机浏览器';
+}
 
 const ui = { rSpeed:$('rSpeed'), rForce:$('rForce'), rDensity:$('rDensity'), rSize:$('rSize'), rGlow:$('rGlow'),
   rAmb:$('rAmb'), rBase:$('rBase'), rZoom:$('rZoom'), swRot:$('swRot'), swAttract:$('swAttract'),
@@ -347,7 +357,10 @@ $('bShot').addEventListener('click', ()=>{
   const a = document.createElement('a'); a.href=url; a.download='dna-particles.png'; a.click();
 });
 // 远程（其它预览标签）配置变更 → 回显，不再回写避免回环
-subscribe(c=>{ helix.applyConfig(c); setUI(c); applyBg(c.bg||'home'); });
+subscribe(c=>{ helix.applyConfig(c); setUI(c); applyBg(c.bg||'home'); saveInfo(); });
+$('bDefault').addEventListener('click', ()=>{
+  cfg = reset(); helix.applyConfig(cfg); setUI(cfg); applyBg(cfg.bg||'home'); saveInfo(); syncLabel();
+});
 // 窄屏时缩小并上移螺旋，使其完整落在控制台上方；宽屏恢复配置缩放
 function mobileOffset(){
   var m = innerWidth<760;
@@ -361,7 +374,7 @@ syncOut();
 
 helix.ready.then(()=>{
   helix.applyConfig(cfg);
-  setUI(cfg); applyBg(cfg.bg||'home'); syncLabel();
+  setUI(cfg); applyBg(cfg.bg||'home'); syncLabel(); saveInfo();
   $('stCount').textContent = helix.particleCount.toLocaleString();
   mobileOffset();
   setInterval(()=>{ $('stFps').textContent = helix.fps; }, 500);

@@ -26,10 +26,22 @@ export function load(){
 const bc = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel(CH) : null;
 
 export function save(patch){
-  const next = Object.assign(load(), patch);
+  const next = Object.assign(load(), patch, { savedAt: Date.now() });
   try { localStorage.setItem(KEY, JSON.stringify(next)); } catch(e){}
   if(bc) bc.postMessage(next);
   return next;
+}
+
+// 恢复默认：清除本机保存并广播，前台随之回到默认观感
+export function reset(){
+  try { localStorage.removeItem(KEY); } catch(e){}
+  const d = Object.assign({}, DEFAULTS);
+  if(bc) bc.postMessage(d);
+  return d;
+}
+
+export function savedAt(){
+  try { const c = JSON.parse(localStorage.getItem(KEY) || '{}'); return c.savedAt || 0; } catch(e){ return 0; }
 }
 
 export function subscribe(cb){
