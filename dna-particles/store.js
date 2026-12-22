@@ -1,0 +1,40 @@
+/* DNA 粒子共享配置存储：预览台 ⇄ 前台 联动
+   - localStorage 持久化（刷新/新开前台仍保持调好的效果）
+   - BroadcastChannel 同源跨标签实时广播；storage 事件兜底
+   预览台写入，前台只读订阅，避免回环。 */
+const KEY = 'dna-helix-config-v1';
+const CH = 'dna-helix-live';
+
+export const DEFAULTS = {
+  rot: true, speed: 0.21,
+  axis: 'y', axisVec: [0, 1, 0],
+  pivot: 'centroid', pivotVec: [0, 0, 0],
+  reverse: false,
+  force: 1, attract: false,
+  density: 1, size: 1, glow: 1, ambient: 0.5,
+  palette: 'orig', baseAlpha: 0.9,
+  zoom: 1,
+  bg: 'home',        // home=首页同色 | transparent=透明 | dark=深色
+  sync: true,        // 预览台改动是否实时联动前台
+};
+
+export function load(){
+  try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || '{}')); }
+  catch(e){ return Object.assign({}, DEFAULTS); }
+}
+
+const bc = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel(CH) : null;
+
+export function save(patch){
+  const next = Object.assign(load(), patch);
+  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch(e){}
+  if(bc) bc.postMessage(next);
+  return next;
+}
+
+export function subscribe(cb){
+  if(bc) bc.onmessage = e => cb(e.data);
+  addEventListener('storage', e => {
+    if(e.key === KEY && e.newValue){ try { cb(JSON.parse(e.newValue)); } catch(_){} }
+  });
+}

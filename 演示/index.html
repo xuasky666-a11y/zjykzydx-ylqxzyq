@@ -97,7 +97,8 @@
   #hero .plabel{display:flex;align-items:center;gap:8px;position:relative;z-index:1;}
   #hero .plabel span{font-family:"Alibaba PuHuiTi 3.0",sans-serif;font-size:16px;line-height:1.2em;font-weight:900;color:#30A0EF;white-space:nowrap;}
   #hero .pimgwrap{position:absolute;right:0;bottom:0;width:100px;height:100px;overflow:hidden;pointer-events:none;
-    background:radial-gradient(circle at 100% 100%,rgba(115,115,115,0) 0%,rgba(217,217,217,1) 65%);}
+    -webkit-mask-image:radial-gradient(circle at 100% 100%,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 65%);
+    mask-image:radial-gradient(circle at 100% 100%,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 65%);}
   #hero .pimgwrap img{position:absolute;}
   #hero .p1-group .pimgwrap img{left:21.63px;top:22.45px;width:116.63px;height:116.63px;}
   #hero .p2-group .pimgwrap .pa{left:24.53px;top:11.94px;width:104.2px;height:104.2px;}
@@ -119,7 +120,11 @@
   #hero .pconn .pill:focus-visible{outline:2px solid rgba(0,117,250,.6);outline-offset:2px;}
   #hero .pconn .pill img{width:21px;height:21px;transition:filter .25s ease;}
   #hero .pgroup.open .pconn .pill{background:linear-gradient(135deg,#222126 38%,#44424D 86%);}
-  #hero .pgroup.open .pconn .pill img{filter:invert(1);}
+  /* Icon 双色态：黑底配白 Icon、白底配黑 Icon。ib=素材本身黑、iw=素材本身白 */
+  #hero .pconn .pill img.ib{filter:none;}
+  #hero .pgroup.open .pconn .pill img.ib{filter:invert(1);}
+  #hero .pconn .pill img.iw{filter:invert(1);}
+  #hero .pgroup.open .pconn .pill img.iw{filter:none;}
   #hero .p1-conn .pill,#hero .p3-conn .pill,#hero .p4-conn .pill{left:68.77px;top:21.24px;padding:10.5px;}
   #hero .p2-conn .pill{left:0;top:30.75px;padding:10px;border-radius:33.33px;}
   #hero .p2-conn .pill img{width:20px;height:20px;}
@@ -235,7 +240,7 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
             </a>
             <span class="pconn p1-conn">
               <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
-              <button class="pill" type="button" aria-expanded="true" aria-label="展开/收起 医疗器械工程技术 专业卡片"><img src="../切图/hero/icon-anchor.svg" alt=""></button>
+              <button class="pill" type="button" aria-expanded="true" aria-label="展开/收起 医疗器械工程技术 专业卡片"><img class="iw" src="../切图/hero/icon-anchor.svg" alt=""></button>
               <span class="dotw"></span>
             </span>
           </div>
@@ -247,7 +252,7 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
             </a>
             <span class="pconn p2-conn">
               <img class="line" src="../切图/hero/hero-p2-line.svg" alt="">
-              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 新材料与应用技术 专业卡片"><img src="../切图/hero/icon-graph.svg" alt=""></button>
+              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 新材料与应用技术 专业卡片"><img class="ib" src="../切图/hero/icon-graph.svg" alt=""></button>
               <span class="dotw"></span>
             </span>
           </div>
@@ -259,7 +264,7 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
             </a>
             <span class="pconn p3-conn">
               <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
-              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 康复工程技术 专业卡片"><img src="../切图/hero/icon-rate.svg" alt=""></button>
+              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 康复工程技术 专业卡片"><img class="iw" src="../切图/hero/icon-rate.svg" alt=""></button>
               <span class="dotw"></span>
             </span>
           </div>
@@ -271,7 +276,7 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
             </a>
             <span class="pconn p4-conn">
               <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
-              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 医疗器械经营与服务 专业卡片"><img src="../切图/hero/icon-lab.svg" alt=""></button>
+              <button class="pill" type="button" aria-expanded="false" aria-label="展开/收起 医疗器械经营与服务 专业卡片"><img class="ib" src="../切图/hero/icon-lab.svg" alt=""></button>
               <span class="dotw"></span>
             </span>
           </div>

@@ -117,12 +117,12 @@ export function createDNAHelix(container, opts={}){
     density:1, size:1, glow:1, ambient:1, zoom:1, quality:1,
     fit:'ref800', fitHeight:0.92, worldHeight:100, pixelRatioCap:2,
     overrides:{}, staticFrame:false, pauseOffscreen:true, tilt:null, tiltAngle:0,
-    canvasTransform:'',
+    canvasTransform:'', baseAlpha:0.9,
   }, opts);
 
   const state = { rot:o.autoRotate, speed:o.speed, force:o.force, forceMode:o.forceMode,
     density:o.density, size:o.size, glow:o.glow, ambient:o.ambient, zoom:o.zoom, zoomTarget:o.zoom,
-    palette:o.palette, seed:7, spin:0,
+    palette:o.palette, seed:7, spin:0, baseAlpha:o.baseAlpha,
     spinAxis:[0,1,0], spinSign:1, pivotMode:'centroid', pivotCustom:[0,0,0] };
 
   // 资产已把螺旋中轴对齐到 local Y 并居中；自转绕 Y = 绕 DNA 正中心中轴（模型自转，非相机公转）。
@@ -193,7 +193,8 @@ export function createDNAHelix(container, opts={}){
       const d = s.def;
       s.uni.uSize.value = d.size*state.size;
       s.uni.uDensity.value = d.mesh ? state.density : Math.min(state.density,1)*state.ambient;
-      s.uni.uOpacity.value = (d.alpha??1)*(d.mesh?1:state.ambient);
+      const a = (d.key==='base') ? state.baseAlpha : (d.alpha??1);
+      s.uni.uOpacity.value = a*(d.mesh?1:state.ambient);
       s.uni.uGlow.value = state.glow;
       s.uni.uPx.value = pxPerUnit;
     }
@@ -387,6 +388,27 @@ export function createDNAHelix(container, opts={}){
     setSize(v){ state.size=v; applyParams(); if(o.staticFrame) renderOnce(); },
     setGlow(v){ state.glow=v; applyParams(); if(o.staticFrame) renderOnce(); },
     setAmbient(v){ state.ambient=v; applyParams(); if(o.staticFrame) renderOnce(); },
+    setBaseAlpha(v){ state.baseAlpha=v; applyParams(); if(o.staticFrame) renderOnce(); },
+    // 共享配置（预览台 ⇄ 前台联动）一次性应用
+    applyConfig(c){
+      if(!c) return;
+      if(c.rot!==undefined) state.rot=!!c.rot;
+      if(c.speed!==undefined) state.speed=+c.speed;
+      if(c.axis!==undefined) this.setSpinAxis(c.axis==='custom' ? (c.axisVec||[0,1,0]) : c.axis);
+      if(c.pivot!==undefined) this.setPivot(c.pivot, c.pivotVec);
+      if(c.reverse!==undefined) state.spinSign = c.reverse?-1:1;
+      if(c.force!==undefined) state.force=+c.force;
+      if(c.attract!==undefined) state.forceMode = c.attract?'attract':'repel';
+      if(c.density!==undefined) state.density=+c.density;
+      if(c.size!==undefined) state.size=+c.size;
+      if(c.glow!==undefined) state.glow=+c.glow;
+      if(c.ambient!==undefined) state.ambient=+c.ambient;
+      if(c.palette!==undefined) this.setPalette(c.palette);
+      if(c.baseAlpha!==undefined) state.baseAlpha=+c.baseAlpha;
+      if(c.zoom!==undefined) state.zoomTarget=+c.zoom;
+      applyParams();
+      if(o.staticFrame) renderOnce();
+    },
     setSpeed(v){ state.speed=v; },
     setAutoRotate(b){ state.rot=b; },
     setSpinAxis(a){ state.spinAxis = Array.isArray(a)? a.slice() : ({x:[1,0,0],y:[0,1,0],z:[0,0,1]})[a] || [0,1,0]; applyMotion(); if(o.staticFrame) renderOnce(); },

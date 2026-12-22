@@ -11,7 +11,25 @@
     --ink:#F4F2EC; --ink-2:#A8A69E; --ink-3:#6E6C66;
     --mag:#FF338B; --cyan:#30CEFC; --blue:#0171DF; --pink:#FFC3E2;
     --ok:#3DDC97; --warn:#FFB03A;
+    --ctl:rgba(255,255,255,.06); --ctl-hov:rgba(255,255,255,.13);
+    --track:rgba(255,255,255,.12); --sw-off:rgba(255,255,255,.14);
+    --chip:rgba(24,24,21,.7); --scroll-track:rgba(255,255,255,.05);
   }
+  /* 浅色主题：首页同色 / 透明（无底色），文字与控件反相保证可读 */
+  body[data-bg="home"], body[data-bg="transparent"]{
+    --ink:#292C33; --ink-2:#5A6472; --ink-3:#8A94A2;
+    --cyan:#0090C8; --pink:#D6336C;
+    --panel:rgba(255,255,255,.86); --line:rgba(41,44,51,.10);
+    --ctl:rgba(41,44,51,.05); --ctl-hov:rgba(41,44,51,.10);
+    --track:rgba(41,44,51,.12); --sw-off:rgba(41,44,51,.15);
+    --chip:rgba(255,255,255,.72); --scroll-track:rgba(41,44,51,.06);
+  }
+  body[data-bg="home"]{
+    background:linear-gradient(180deg,rgba(231,237,244,0) 75%,rgba(231,237,244,1) 100%),
+      linear-gradient(180deg,rgba(221,225,230,1) 0%,rgba(221,225,230,0) 19%),
+      radial-gradient(circle at 90% -7%,rgba(250,253,253,1) 25%,rgba(213,224,232,1) 63%,rgba(211,218,224,1) 79%,rgba(220,225,229,1) 98%);
+  }
+  body[data-bg="transparent"]{ background:transparent; }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
   html,body{height:100%;}
   body{
@@ -41,9 +59,9 @@
     padding:16px 18px 12px;border-bottom:1px solid var(--line);}
   #panel .p-head h2{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--ink);}
   #panel .p-head span{font-size:10.5px;color:var(--ink-3);letter-spacing:.08em;}
-  #panel .p-body{flex:1;overflow-y:auto;padding:14px 18px 18px;scrollbar-width:thin;scrollbar-color:rgba(255,51,139,.45) rgba(255,255,255,.05);}
+  #panel .p-body{flex:1;overflow-y:auto;padding:14px 18px 18px;scrollbar-width:thin;scrollbar-color:rgba(255,51,139,.45) var(--scroll-track);}
   #panel .p-body::-webkit-scrollbar{width:6px;}
-  #panel .p-body::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:3px;}
+  #panel .p-body::-webkit-scrollbar-track{background:var(--scroll-track);border-radius:3px;}
   #panel .p-body::-webkit-scrollbar-thumb{background:rgba(255,51,139,.45);border-radius:3px;}
   #panel .p-body::-webkit-scrollbar-thumb:hover{background:rgba(255,51,139,.75);}
   .grp{margin-bottom:16px;}
@@ -55,11 +73,11 @@
   .row .lab output{font-size:11.5px;color:var(--cyan);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
   input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;cursor:pointer;display:block;}
   input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;
-    background:linear-gradient(90deg,var(--mag),var(--cyan)) 0/var(--fill,50%) 100% no-repeat, rgba(255,255,255,.12);}
+    background:linear-gradient(90deg,var(--mag),var(--cyan)) 0/var(--fill,50%) 100% no-repeat, var(--track);}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;margin-top:-5px;
     background:#FFF;border:2px solid var(--mag);box-shadow:0 0 8px rgba(255,51,139,.6);transition:transform .15s ease;}
   input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.18);}
-  input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.12);}
+  input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--track);}
   input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mag),var(--cyan));}
   input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#FFF;border:2px solid var(--mag);}
   input[type=range]:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:4px;}
@@ -67,24 +85,24 @@
   .switchrow label{font-size:12px;color:var(--ink-2);}
   .sw{position:relative;width:36px;height:20px;flex:none;}
   .sw input{position:absolute;opacity:0;inset:0;cursor:pointer;}
-  .sw i{position:absolute;inset:0;border-radius:20px;background:rgba(255,255,255,.14);transition:background .2s ease;}
+  .sw i{position:absolute;inset:0;border-radius:20px;background:var(--sw-off);transition:background .2s ease;}
   .sw i::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#CFCDC6;transition:transform .2s ease,background .2s ease;}
   .sw input:checked+i{background:linear-gradient(90deg,var(--mag),var(--cyan));}
   .sw input:checked+i::after{transform:translateX(16px);background:#FFF;}
   .sw input:focus-visible+i{outline:2px solid var(--cyan);outline-offset:2px;}
-  select{width:100%;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  select{width:100%;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--ctl);
     color:var(--ink);font-size:12px;padding:0 10px;font-family:inherit;cursor:pointer;}
   select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
   .numrow{display:flex;gap:6px;margin:-4px 0 12px;}
   .numrow[hidden]{display:none;}
-  .numrow input{flex:1;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);
+  .numrow input{flex:1;min-width:0;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--ctl);
     color:var(--cyan);font-size:12px;font-family:inherit;padding:0 6px;text-align:center;font-variant-numeric:tabular-nums;}
   .numrow input:focus-visible{outline:2px solid var(--cyan);outline-offset:1px;}
   .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
   .btns button{height:34px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-family:inherit;
-    font-size:12px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.06);
+    font-size:12px;font-weight:600;color:var(--ink);background:var(--ctl);
     transition:background .18s ease,transform .12s ease,border-color .18s ease;white-space:nowrap;}
-  .btns button:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.2);}
+  .btns button:hover{background:var(--ctl-hov);border-color:var(--line);}
   .btns button:active{transform:scale(.96);}
   .btns button.primary{grid-column:1/-1;background:linear-gradient(92deg,rgba(255,51,139,.9),rgba(48,206,252,.9));border:0;color:#101010;}
   .btns button.primary:hover{filter:brightness(1.1);}
@@ -92,7 +110,7 @@
 
   #hints{position:fixed;left:28px;bottom:24px;z-index:5;display:flex;gap:8px;pointer-events:none;}
   #hints span{font-size:11px;color:var(--ink-2);padding:7px 12px;border-radius:999px;border:1px solid var(--line);
-    background:rgba(24,24,21,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+    background:var(--chip);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
   #hints span b{color:var(--pink);font-weight:600;}
   #stats{position:fixed;left:28px;bottom:64px;z-index:5;font-size:11px;color:var(--ink-3);letter-spacing:.06em;
     font-variant-numeric:tabular-nums;pointer-events:none;}
@@ -138,7 +156,7 @@
 </div>
 
 <aside id="panel" aria-label="粒子参数控制面板">
-  <div class="p-head"><h2>参数控制台</h2><span>LIVE</span></div>
+  <div class="p-head"><h2>参数控制台</h2><span id="syncState">已联动前台</span></div>
   <div class="p-body">
     <div class="grp">
       <h3>运动</h3>
@@ -185,6 +203,8 @@
         <input type="range" id="rGlow" min="0" max="2" step="0.05" value="1"></div>
       <div class="row"><div class="lab"><label for="rAmb">环境浮粒</label><output id="oAmb">1.00×</output></div>
         <input type="range" id="rAmb" min="0" max="2" step="0.05" value="1"></div>
+      <div class="row"><div class="lab"><label for="rBase">骨架浓度</label><output id="oBase">0.90</output></div>
+        <input type="range" id="rBase" min="0.2" max="1" step="0.05" value="0.9"></div>
     </div>
     <div class="grp">
       <h3>色彩</h3>
@@ -195,6 +215,16 @@
           <option value="aurora">极光 · 青绿 / 紫</option>
           <option value="amber">琥珀 · 橙金 / 玫红</option>
           <option value="ice">冰晶 · 银白 / 深蓝</option>
+        </select></div>
+    </div>
+    <div class="grp">
+      <h3>联动与背景</h3>
+      <div class="switchrow"><label for="swSync">联动前台（实时同步）</label><span class="sw"><input type="checkbox" id="swSync" checked><i></i></span></div>
+      <div class="row"><div class="lab"><label for="selBg">预览背景</label></div>
+        <select id="selBg">
+          <option value="home" selected>首页同色（浅色渐变）</option>
+          <option value="transparent">透明（无底色）</option>
+          <option value="dark">深色</option>
         </select></div>
     </div>
     <div class="grp">
@@ -223,24 +253,31 @@
 </script>
 <script type="module">
 import { createDNAHelix } from './engine.js';
+import { load, save, subscribe } from './store.js';
 
 const $ = id=>document.getElementById(id);
 const stage = $('stage');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cfg = load();
+let syncOn = cfg.sync !== false;
 
 let helix;
 try {
   helix = createDNAHelix(stage, {
-    assetBase:'assets/', palette:'orig',
-    orbit:false, zoomWheel:true, pointer:true, forceMode:'repel',
-    autoRotate:!reduced, fit:'height', fitHeight:0.92, worldHeight:100, pauseOffscreen:false,
+    assetBase:'assets/', palette:cfg.palette, baseAlpha:cfg.baseAlpha,
+    orbit:false, zoomWheel:true, pointer:true, forceMode:cfg.attract?'attract':'repel',
+    autoRotate:cfg.rot && !reduced, speed:cfg.speed, density:cfg.density, size:cfg.size,
+    glow:cfg.glow, ambient:cfg.ambient, force:cfg.force, zoom:cfg.zoom,
+    fit:'height', fitHeight:0.92, worldHeight:100, pauseOffscreen:false,
   });
 } catch(e){ fail('当前环境不支持 WebGL，无法渲染粒子场景。'); throw e; }
 window.__dbg = helix;
+// 预览台改动 → 共享存储 → 前台实时联动（sync 关闭时仅本页）
+function push(patch){ cfg = Object.assign(cfg, patch); if(syncOn) save(patch); }
 
 const ui = { rSpeed:$('rSpeed'), rForce:$('rForce'), rDensity:$('rDensity'), rSize:$('rSize'), rGlow:$('rGlow'),
-  rAmb:$('rAmb'), rZoom:$('rZoom'), swRot:$('swRot'), swAttract:$('swAttract'),
-  swReverse:$('swReverse'), selPal:$('selPal'), selAxis:$('selAxis'), selPivot:$('selPivot'),
+  rAmb:$('rAmb'), rBase:$('rBase'), rZoom:$('rZoom'), swRot:$('swRot'), swAttract:$('swAttract'),
+  swReverse:$('swReverse'), swSync:$('swSync'), selPal:$('selPal'), selAxis:$('selAxis'), selPivot:$('selPivot'), selBg:$('selBg'),
   axX:$('axX'), axY:$('axY'), axZ:$('axZ'), pvX:$('pvX'), pvY:$('pvY'), pvZ:$('pvZ'),
   axisRow:$('axisRow'), pivotRow:$('pivotRow') };
 function fill(el){ const min=+el.min, max=+el.max, v=+el.value; el.style.setProperty('--fill', ((v-min)/(max-min)*100)+'%'); }
@@ -251,51 +288,77 @@ function syncOut(){
   $('oSize').textContent = (+ui.rSize.value).toFixed(2)+'×';
   $('oGlow').textContent = (+ui.rGlow.value).toFixed(2);
   $('oAmb').textContent = (+ui.rAmb.value).toFixed(2)+'×';
+  $('oBase').textContent = (+ui.rBase.value).toFixed(2);
   $('oZoom').textContent = (+ui.rZoom.value).toFixed(2)+'×';
-  [ui.rSpeed,ui.rForce,ui.rDensity,ui.rSize,ui.rGlow,ui.rAmb,ui.rZoom].forEach(fill);
+  [ui.rSpeed,ui.rForce,ui.rDensity,ui.rSize,ui.rGlow,ui.rAmb,ui.rBase,ui.rZoom].forEach(fill);
 }
+// 配置 → 控件回显（启动 / 远程联动时）
+function setUI(c){
+  ui.rSpeed.value=c.speed; ui.rForce.value=c.force; ui.rDensity.value=c.density; ui.rSize.value=c.size;
+  ui.rGlow.value=c.glow; ui.rAmb.value=c.ambient; ui.rBase.value=c.baseAlpha; ui.rZoom.value=c.zoom;
+  ui.swRot.checked=!!c.rot; ui.swAttract.checked=!!c.attract; ui.swReverse.checked=!!c.reverse;
+  ui.selPal.value=c.palette; ui.selAxis.value=c.axis; ui.selPivot.value=c.pivot; ui.selBg.value=c.bg||'home';
+  ui.axX.value=c.axisVec[0]; ui.axY.value=c.axisVec[1]; ui.axZ.value=c.axisVec[2];
+  ui.pvX.value=c.pivotVec[0]; ui.pvY.value=c.pivotVec[1]; ui.pvZ.value=c.pivotVec[2];
+  ui.axisRow.hidden = c.axis!=='custom'; ui.pivotRow.hidden = c.pivot!=='custom';
+  syncOut();
+}
+function applyBg(mode){ document.body.dataset.bg = mode; }
+function syncLabel(){ $('syncState').textContent = syncOn ? '已联动前台' : '仅本页'; }
 function axisVec(){ return [+ui.axX.value||0, +ui.axY.value||0, +ui.axZ.value||0]; }
 function pivotVec(){ return [+ui.pvX.value||0, +ui.pvY.value||0, +ui.pvZ.value||0]; }
 function applyAxis(){
   ui.axisRow.hidden = ui.selAxis.value!=='custom';
-  helix.setSpinAxis(ui.selAxis.value==='custom' ? axisVec() : ui.selAxis.value);
+  const v = ui.selAxis.value==='custom' ? axisVec() : ui.selAxis.value;
+  helix.setSpinAxis(v);
+  push({ axis:ui.selAxis.value, axisVec:axisVec() });
 }
 function applyPivot(){
   ui.pivotRow.hidden = ui.selPivot.value!=='custom';
   helix.setPivot(ui.selPivot.value, pivotVec());
+  push({ pivot:ui.selPivot.value, pivotVec:pivotVec() });
 }
 ui.selAxis.addEventListener('change', applyAxis);
 ui.selPivot.addEventListener('change', applyPivot);
-[ui.axX,ui.axY,ui.axZ].forEach(el=>el.addEventListener('input', ()=>{ if(ui.selAxis.value==='custom') helix.setSpinAxis(axisVec()); }));
-[ui.pvX,ui.pvY,ui.pvZ].forEach(el=>el.addEventListener('input', ()=>{ if(ui.selPivot.value==='custom') helix.setPivot('custom', pivotVec()); }));
-ui.swReverse.addEventListener('change', ()=>{ helix.setSpinSign(ui.swReverse.checked?-1:1); });
-ui.rSpeed.addEventListener('input', ()=>{ helix.setSpeed(+ui.rSpeed.value); syncOut(); });
-ui.rForce.addEventListener('input', ()=>{ helix.setForce(+ui.rForce.value); syncOut(); });
-ui.rDensity.addEventListener('input', ()=>{ helix.setDensity(+ui.rDensity.value); syncOut(); });
-ui.rSize.addEventListener('input', ()=>{ helix.setSize(+ui.rSize.value); syncOut(); });
-ui.rGlow.addEventListener('input', ()=>{ helix.setGlow(+ui.rGlow.value); syncOut(); });
-ui.rAmb.addEventListener('input', ()=>{ helix.setAmbient(+ui.rAmb.value); syncOut(); });
-ui.rZoom.addEventListener('input', ()=>{ helix.setZoom(+ui.rZoom.value); syncOut(); });
-ui.swRot.addEventListener('change', ()=>{ helix.setAutoRotate(ui.swRot.checked); });
-ui.swAttract.addEventListener('change', ()=>{ helix.setForceMode(ui.swAttract.checked?'attract':'repel'); });
-ui.selPal.addEventListener('change', ()=>{ helix.setPalette(ui.selPal.value); });
-$('bReset').addEventListener('click', ()=>{ helix.reset(); ui.rZoom.value=1; syncOut(); });
+[ui.axX,ui.axY,ui.axZ].forEach(el=>el.addEventListener('input', ()=>{ if(ui.selAxis.value==='custom'){ helix.setSpinAxis(axisVec()); push({axisVec:axisVec()}); } }));
+[ui.pvX,ui.pvY,ui.pvZ].forEach(el=>el.addEventListener('input', ()=>{ if(ui.selPivot.value==='custom'){ helix.setPivot('custom', pivotVec()); push({pivotVec:pivotVec()}); } }));
+ui.swReverse.addEventListener('change', ()=>{ helix.setSpinSign(ui.swReverse.checked?-1:1); push({reverse:ui.swReverse.checked}); });
+ui.rSpeed.addEventListener('input', ()=>{ helix.setSpeed(+ui.rSpeed.value); push({speed:+ui.rSpeed.value}); syncOut(); });
+ui.rForce.addEventListener('input', ()=>{ helix.setForce(+ui.rForce.value); push({force:+ui.rForce.value}); syncOut(); });
+ui.rDensity.addEventListener('input', ()=>{ helix.setDensity(+ui.rDensity.value); push({density:+ui.rDensity.value}); syncOut(); });
+ui.rSize.addEventListener('input', ()=>{ helix.setSize(+ui.rSize.value); push({size:+ui.rSize.value}); syncOut(); });
+ui.rGlow.addEventListener('input', ()=>{ helix.setGlow(+ui.rGlow.value); push({glow:+ui.rGlow.value}); syncOut(); });
+ui.rAmb.addEventListener('input', ()=>{ helix.setAmbient(+ui.rAmb.value); push({ambient:+ui.rAmb.value}); syncOut(); });
+ui.rBase.addEventListener('input', ()=>{ helix.setBaseAlpha(+ui.rBase.value); push({baseAlpha:+ui.rBase.value}); syncOut(); });
+ui.rZoom.addEventListener('input', ()=>{ helix.setZoom(+ui.rZoom.value); push({zoom:+ui.rZoom.value}); syncOut(); });
+ui.swRot.addEventListener('change', ()=>{ helix.setAutoRotate(ui.swRot.checked); push({rot:ui.swRot.checked}); });
+ui.swAttract.addEventListener('change', ()=>{ helix.setForceMode(ui.swAttract.checked?'attract':'repel'); push({attract:ui.swAttract.checked}); });
+ui.selPal.addEventListener('change', ()=>{ helix.setPalette(ui.selPal.value); push({palette:ui.selPal.value}); });
+ui.selBg.addEventListener('change', ()=>{ applyBg(ui.selBg.value); push({bg:ui.selBg.value}); });
+ui.swSync.addEventListener('change', ()=>{ syncOn=ui.swSync.checked; save({sync:syncOn}); syncLabel(); });
+$('bReset').addEventListener('click', ()=>{ helix.reset(); ui.rZoom.value=1; push({zoom:1}); syncOut(); });
 $('bSeed').addEventListener('click', ()=>{ helix.reseed(); });
 $('bShot').addEventListener('click', ()=>{
-  const url = helix.exportPNG('#1D1D1A');
+  const mode = ui.selBg.value;
+  const url = helix.exportPNG(mode==='dark' ? '#1D1D1A' : mode==='home' ? '#DDE1E6' : null);
   const a = document.createElement('a'); a.href=url; a.download='dna-particles.png'; a.click();
 });
-// 窄屏时缩小并上移螺旋，使其完整落在控制台上方
+// 远程（其它预览标签）配置变更 → 回显，不再回写避免回环
+subscribe(c=>{ helix.applyConfig(c); setUI(c); applyBg(c.bg||'home'); });
+// 窄屏时缩小并上移螺旋，使其完整落在控制台上方；宽屏恢复配置缩放
 function mobileOffset(){
   var m = innerWidth<760;
   helix.controls.target.y = m ? -36 : 0;
-  helix.setZoom(m ? 0.6 : 1);
-  ui.rZoom.value = m ? 0.6 : 1; syncOut();
+  if(m){ helix.setZoom(0.6); ui.rZoom.value=0.6; }
+  else { helix.setZoom(cfg.zoom); ui.rZoom.value=cfg.zoom; }
+  syncOut();
 }
 addEventListener('resize', mobileOffset);
 syncOut();
 
 helix.ready.then(()=>{
+  helix.applyConfig(cfg);
+  setUI(cfg); applyBg(cfg.bg||'home'); syncLabel();
   $('stCount').textContent = helix.particleCount.toLocaleString();
   mobileOffset();
   setInterval(()=>{ $('stFps').textContent = helix.fps; }, 500);
