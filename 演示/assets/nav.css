@@ -40,17 +40,16 @@
 html.static .hdr,html.static .nav-li{transition:none !important;}
 @media (prefers-reduced-motion:reduce){.nav-li{transition:none;}}
 
-/* ===== 下滑态（Figma nav-li 10016:6482 下滑=yes：白玻璃头部 + 蓝底选中 #237DFA / 未选中黑70） ===== */
-.hdr{transition:height .3s ease,background-color .3s ease,box-shadow .3s ease;}
-.hdr-wrap.scrolled .hdr{height:80px;background:rgba(255,255,255,.8);
-  -webkit-backdrop-filter:blur(80px);backdrop-filter:blur(80px);
-  box-shadow:0 2px 30px rgba(0,0,0,.02);border-bottom:1px solid rgba(0,0,0,.1);}
+/* ===== 下滑态（Figma 首屏变体 12003:252230「下滑底部导航」）：白50%+blur20 头部、#DFE6ED 胶囊、白选中 pill+浅阴影 ===== */
+.hdr{transition:background-color .3s ease,box-shadow .3s ease;}
+.hdr-wrap.scrolled .hdr{background:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .hdr-wrap.scrolled .hdr{background:rgba(255,255,255,.96);}
+  .hdr-wrap.scrolled .hdr{background:rgba(255,255,255,.92);}
 }
-.hdr-wrap.scrolled .nav{background:transparent;}
-.hdr-wrap.scrolled .nav-li{color:rgba(0,0,0,.7);opacity:1;}
-.hdr-wrap.scrolled .nav-li:hover{color:#237DFA;}
-.hdr-wrap.scrolled .nav-li.active{background:linear-gradient(180deg,rgba(35,125,250,.04) 0%);border-radius:60px;color:#237DFA;font-weight:900;opacity:1;}
+.hdr-wrap.scrolled .nav{background:#DFE6ED;}
+.hdr-wrap.scrolled .nav-li{color:#282828;opacity:.7;}
+.hdr-wrap.scrolled .nav-li:hover{opacity:1;}
+.hdr-wrap.scrolled .nav-li.active{background:#FFF;border-radius:40px;color:#2B2B3D;font-weight:900;opacity:1;box-shadow:0 1px 3px rgba(0,0,0,.05);}
 .hdr-wrap.scrolled .user{background:rgba(238,240,242,.6);}
 html.static .hdr{transition:none !important;}

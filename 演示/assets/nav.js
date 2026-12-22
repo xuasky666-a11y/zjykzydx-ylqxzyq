@@ -44,13 +44,12 @@
   var reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var smoothOk=!staticMode&&!reduceMotion;
 
-  /* ---------- 舞台同比例缩放 + 锚点落点变量（头部高 顶态100 / 下滑态80） ---------- */
+  /* ---------- 舞台同比例缩放 + 锚点落点变量（头部高 100，顶态/下滑态同高） ---------- */
   var s=1;
   function scale(){
     s=Math.min(1,innerWidth/1920);
     wrap.style.transform='translateX(-50%) scale('+s+')';
-    var h=wrap.classList.contains('scrolled')?80:100;
-    document.documentElement.style.setProperty('--hdr-h',(h*s)+'px');
+    document.documentElement.style.setProperty('--hdr-h',(100*s)+'px');
   }
   addEventListener('resize',scale);
   scale();

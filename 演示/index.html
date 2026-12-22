@@ -9,7 +9,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../切图/fonts/PuHuiTi-55-Regular.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../切图/fonts/PuHuiTi-900-Heavy.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../切图/fonts/SourceHanSansCN-Heavy-sub.woff2" crossorigin>
-<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/nav.css?v=20261222b">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
   html{scrollbar-width:none;}
@@ -104,7 +104,9 @@
   #hero .p2-group .pimgwrap .pa{left:24.53px;top:11.94px;width:104.2px;height:104.2px;}
   #hero .p2-group .pimgwrap .pb{left:-1.4px;top:35.37px;width:97.26px;height:114.5px;}
   #hero .p3-group .pimgwrap img{left:19px;top:7px;width:102.49px;height:113.6px;}
-  #hero .p4-group .pimgwrap img{left:0;top:0;width:100px;height:100px;object-fit:cover;}
+  #hero .p4-group .pimgwrap img{left:26.21px;top:11.92px;width:98.23px;height:98.23px;}
+  #hero .p4-group .pname .cn{font-size:17px;}
+  #hero .p4-group .pcard{padding:20px 14px;}
   /* 连线 + 节点 Icon：白=收起 / 黑=展开 */
   #hero .pconn{position:absolute;}
   #hero .p1-conn,#hero .p3-conn,#hero .p4-conn{left:182.11px;top:25.67px;width:110.77px;height:63.24px;}
@@ -286,9 +288,9 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
           </div>
           <div class="pgroup p4-group">
             <a class="pcard" href="pages/zhuanye.html#zy-4" aria-label="组成专业 医疗器械经营与服务（高职专科）">
-              <span class="pname"><span class="cn">医疗器械经营与服务</span><span class="en">operation and services</span></span>
+              <span class="pname"><span class="cn">医疗器械经营与服务</span><span class="en">Operation and Service</span></span>
               <span class="plabel"><span>组成专业</span><span>P4</span></span>
-              <span class="pimgwrap"><img src="../切图/hero/hero-course-2.png" alt=""></span>
+              <span class="pimgwrap"><img src="../切图/hero/hero-p4-service.png" alt=""></span>
             </a>
             <span class="pconn p4-conn">
               <img class="line" src="../切图/hero/hero-p1-line.svg" alt="">
@@ -383,7 +385,7 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
 </a>
 
 <script>window.NAV_CONFIG={base:'',mode:'home'};</script>
-<script src="assets/nav.js"></script>
+<script src="assets/nav.js?v=20261222b"></script>
 <script>
   // 等比缩放舞台（高度取布局值）
   var DESIGN_W=1920, stage=document.getElementById('stage'), wrap=document.getElementById('scaleWrap');
