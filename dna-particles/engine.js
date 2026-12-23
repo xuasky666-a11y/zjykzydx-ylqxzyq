@@ -321,6 +321,8 @@ export function createDNAHelix(container, opts={}){
     if(!o.pointer) return;
     const r = container.getBoundingClientRect();
     if(!r.width || !r.height) return;
+    // 指针不在 DNA 区域内 → 力场关闭（监听挂在 window，避免被上层透明元素拦截）
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom){ mouseOn = 0; return; }
     // 指针 → canvas 局部坐标：穿透 canvas 的 CSS transform（旋转/缩放/平移）逆矩阵
     const cw = renderer.domElement.offsetWidth || r.width;
     const ch = renderer.domElement.offsetHeight || r.height;
@@ -345,8 +347,10 @@ export function createDNAHelix(container, opts={}){
     e.preventDefault();
     state.zoomTarget = THREE.MathUtils.clamp(state.zoomTarget*Math.exp(-e.deltaY*0.0012), 0.45, 1.85);
   }
-  container.addEventListener('pointermove', onMove);
-  container.addEventListener('pointerleave', onLeave);
+  // 监听挂 window：DNA 层可能位于透明上层（如 hero-main）之下，容器自身收不到 pointermove
+  window.addEventListener('pointermove', onMove, { passive:true });
+  document.addEventListener('pointerleave', onLeave);
+  window.addEventListener('blur', onLeave);
   if(o.zoomWheel) container.addEventListener('wheel', onWheel, { passive:false });
 
   // 主循环（单一 rAF）；离屏暂停；static 模式单帧
@@ -462,6 +466,9 @@ export function createDNAHelix(container, opts={}){
     reset(){ camera.position.set(0,0,1000); controls.target.set(0,0,0); state.zoomTarget=1; controls.update(); if(o.staticFrame) renderOnce(); },
     reseed(){ state.seed=(Math.random()*1e6)|0; buildSystems(); if(o.staticFrame) renderOnce(); },
     resize(){ lastW=0; resize(); },
+    resume(){ start(); },
+    pause(){ stop(); },
+    pointerState(){ return { on:mouseOn, smoothed:+mouseOnNow.toFixed(2), target:mouseTarget.toArray().map(v=>+v.toFixed(1)), now:mouseNow.toArray().map(v=>+v.toFixed(1)) }; },
     exportPNG(bg){
       const prev = renderer.getClearAlpha();
       if(bg){ renderer.setClearColor(new THREE.Color(bg),1); }
@@ -472,8 +479,9 @@ export function createDNAHelix(container, opts={}){
     },
     dispose(){
       stop(); io&&io.disconnect(); ro&&ro.disconnect();
-      container.removeEventListener('pointermove', onMove);
-      container.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('blur', onLeave);
       container.removeEventListener('wheel', onWheel);
       for(const s of systems){ s.geo.dispose(); s.pts.material.dispose(); scene.remove(s.pts); }
       TEX.sharp.dispose(); TEX.blur.dispose(); TEX.dna&&TEX.dna.dispose();
