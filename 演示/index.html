@@ -210,6 +210,8 @@
     font-family:"Alibaba PuHuiTi 3.0","PingFang SC",sans-serif;font-size:17px;line-height:1.2em;font-weight:400;color:#474C59;text-decoration:none;transition:background .2s ease,color .2s ease;}
   .mhead .mmore:hover{background:#FFF;color:#0075FA;}
   .mhead .mmore img{width:20px;height:20px;}
+  /* 虚拟展厅整幅插画圆角 20（Figma 展厅图框契约） */
+  #m-zhanting > img{border-radius:20px;}
 
   /* ===== 换皮守卫：二级页尚未建设，点击 pages/* 链接时给玻璃提示而非 404 ===== */
   .wip-toast{position:fixed;left:50%;bottom:48px;z-index:200;transform:translate(-50%,16px);
@@ -471,7 +473,7 @@ addEventListener('load',function(){if(!location.hash){window.scrollTo(0,0);}});<
       {id:'m-shuzi',t:'数字教材',more:'pages/shuzi.html',img:{src:'../切图/modules/mod-shuzi.png',w:1820,h:560,left:50}},
       {id:'m-xuni',t:'虚拟仿真',more:'pages/xuni.html',img:{src:'../切图/modules/mod-xuni.png',w:1808,h:858,left:56}},
       {id:'m-chuhai',t:'实践基地',more:'pages/chuhai.html',img:{src:'../切图/modules/mod-chuhai.png',w:1808,h:706,left:56}},
-      {id:'m-zhanting',t:'虚拟展厅',more:'pages/xuni.html',img:{src:'../切图/modules/mod-zhanting.png',w:1808,h:880,left:56}},
+      {id:'m-zhanting',t:'虚拟展厅',more:'pages/xuni.html',img:{src:'../切图/modules/mod-zhanting.png?v=20261223',w:1760,h:990.53,left:80}},
       {id:'m-shizi',t:'教师档案袋',more:'pages/dangan.html',img:{src:'../切图/modules/mod-shizi.png',w:1808,h:790,left:56}},
       {id:'m-shixun',t:'虚拟教研室',more:'pages/dangan.html',img:{src:'../切图/modules/mod-shixun.png',w:1808,h:656,left:56}},
       {id:'m-xiaoqi',t:'校企合作',more:'pages/xiaoqi.html',img:{src:'../切图/modules/mod-xiaoqi.png',w:1820,h:600,left:50}},
