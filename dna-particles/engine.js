@@ -343,7 +343,7 @@ export function createDNAHelix(container, opts={}){
   function onWheel(e){
     if(!o.zoomWheel) return;
     e.preventDefault();
-    state.zoomTarget = THREE.MathUtils.clamp(state.zoomTarget*Math.exp(-e.deltaY*0.0012), 0.45, 2.0);
+    state.zoomTarget = THREE.MathUtils.clamp(state.zoomTarget*Math.exp(-e.deltaY*0.0012), 0.45, 1.85);
   }
   container.addEventListener('pointermove', onMove);
   container.addEventListener('pointerleave', onLeave);
@@ -438,7 +438,7 @@ export function createDNAHelix(container, opts={}){
       if(c.palette!==undefined) this.setPalette(c.palette);
       if(c.colors!==undefined){ state.colors=Object.assign({}, c.colors); applyPalette(); }
       if(c.baseAlpha!==undefined) state.baseAlpha=+c.baseAlpha;
-      if(c.zoom!==undefined) state.zoomTarget=THREE.MathUtils.clamp(+c.zoom, 0.45, 2.0);
+      if(c.zoom!==undefined) state.zoomTarget=THREE.MathUtils.clamp(+c.zoom, 0.45, 1.85);
       applyParams();
       if(o.staticFrame) renderOnce();
     },
@@ -458,7 +458,7 @@ export function createDNAHelix(container, opts={}){
     getCameraAngles(){ return { az: THREE.MathUtils.radToDeg(controls.getAzimuthalAngle()), polar: THREE.MathUtils.radToDeg(controls.getPolarAngle()) }; },
     setForce(v){ state.force=v; },
     setForceMode(m){ state.forceMode=m; },
-    setZoom(v){ state.zoomTarget=THREE.MathUtils.clamp(+v, 0.45, 2.0); },
+    setZoom(v){ state.zoomTarget=THREE.MathUtils.clamp(+v, 0.45, 1.85); },
     reset(){ camera.position.set(0,0,1000); controls.target.set(0,0,0); state.zoomTarget=1; controls.update(); if(o.staticFrame) renderOnce(); },
     reseed(){ state.seed=(Math.random()*1e6)|0; buildSystems(); if(o.staticFrame) renderOnce(); },
     resize(){ lastW=0; resize(); },
