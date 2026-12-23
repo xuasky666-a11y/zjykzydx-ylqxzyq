@@ -569,8 +569,8 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
         speed:cfg.speed, density:cfg.density, size:cfg.size, glow:cfg.glow, ambient:cfg.ambient,
         orbit:false, zoomWheel:false, pointer:true, forceMode:cfg.attract?'attract':'repel', force:cfg.force,
         zoom:cfg.zoom, quality:1, pixelRatioCap:1.5,
-        // 右旋 40° 对齐设计图倾角；整体上移 110px（用户指定），中心≈首屏 y375
-        canvasTransform:'translate(-90px, -110px) rotate(40deg)',
+        // 右旋 40° 对齐设计图倾角；上移 110px + 右移 50px（用户指定），中心≈首屏 (510,375)
+        canvasTransform:'translate(-40px, -110px) rotate(40deg)',
         // 浮粒散布半径收敛在螺旋包络内，上移 110px 后仍不超出首屏裁切边界
         overrides:{ ambDots:{sphere:26}, ambHelix:{sphere:24}, ambSquig:{sphere:28} },
         staticFrame:staticMode, pauseOffscreen:!staticMode,
