@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="assets/nav.css?v=20261222b">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
-  html{scrollbar-width:none;}
+  html{scrollbar-width:none;overflow-anchor:none;}
   html::-webkit-scrollbar{display:none;}
-  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#E9EEF5;}
+  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#E9EEF5;overflow-anchor:none;}
   img{display:block;}
 
   /* ===== 等比缩放舞台（强制） ===== */
@@ -223,7 +223,10 @@
   @media (prefers-reduced-motion:reduce){.wip-toast{transition:none;}#hero .cta-dark{transition:none;}}
 </style>
 <script>/* ?static=1 验收模式开关 */
-if(location.search.indexOf('static')>=0){document.documentElement.classList.add('static');}</script>
+if(location.search.indexOf('static')>=0){document.documentElement.classList.add('static');}
+/* 刷新必回顶部：关闭浏览器滚动恢复，load 时无 hash 则归零（有 hash 保留锚点落点） */
+if('scrollRestoration' in history){history.scrollRestoration='manual';}
+addEventListener('load',function(){if(!location.hash){window.scrollTo(0,0);}});</script>
 </head>
 <body>
 <div class="wip-toast" id="wipToast" role="status" aria-live="polite"><span class="wip-dot"></span><span>二级页面建设中，敬请期待</span></div>
