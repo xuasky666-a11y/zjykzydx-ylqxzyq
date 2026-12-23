@@ -212,6 +212,8 @@
   .mhead .mmore img{width:20px;height:20px;}
   /* 虚拟展厅整幅插画圆角 20（Figma 展厅图框契约） */
   #m-zhanting > img{border-radius:20px;}
+  /* 专业建设内容卡圆角 36（Figma Program Content 契约） */
+  #m-zhuanye > img{border-radius:36px;}
 
   /* ===== 换皮守卫：二级页尚未建设，点击 pages/* 链接时给玻璃提示而非 404 ===== */
   .wip-toast{position:fixed;left:50%;bottom:48px;z-index:200;transform:translate(-50%,16px);
@@ -468,7 +470,7 @@ addEventListener('load',function(){if(!location.hash){window.scrollTo(0,0);}});<
   (function(){
     var GAP=40, MGAP=80, FIRST=1010;
     var MODS=[
-      {id:'m-zhuanye',t:'专业建设',tabs:['医疗器械工程技术专业','新材料与应用技术专业','康复工程技术专业','医疗器械经营与服务专业'],more:'pages/zhuanye.html',img:{src:'../切图/modules/mod-zhuanye.png',w:1808,h:808,left:56}},
+      {id:'m-zhuanye',t:'专业建设',tabs:['医疗器械工程技术专业','新材料与应用技术专业','康复工程技术专业','医疗器械经营与服务专业'],more:'pages/zhuanye.html',img:{src:'../切图/modules/mod-zhuanye.png?v=20261223b',w:1760,h:759.44,left:80}},
       {id:'m-kecheng',t:'课程建设',tabs:['全部课程','专业基础课','专业核心课','专业选修课'],more:'pages/kecheng.html',img:{src:'../切图/modules/mod-kecheng.png',w:1808,h:495,left:56}},
       {id:'m-shuzi',t:'数字教材',more:'pages/shuzi.html',img:{src:'../切图/modules/mod-shuzi.png',w:1820,h:560,left:50}},
       {id:'m-xuni',t:'虚拟仿真',more:'pages/xuni.html',img:{src:'../切图/modules/mod-xuni.png',w:1808,h:858,left:56}},
