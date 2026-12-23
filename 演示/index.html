@@ -568,9 +568,9 @@ if(location.search.indexOf('static')>=0){document.documentElement.classList.add(
         autoRotate:cfg.rot && !reduce && !staticMode,   // 模型绕自身中心 Y 轴自转；相机锁定正面不可调视角
         speed:cfg.speed, density:cfg.density, size:cfg.size, glow:cfg.glow, ambient:cfg.ambient,
         orbit:false, zoomWheel:false, pointer:true, forceMode:cfg.attract?'attract':'repel', force:cfg.force,
-        zoom:cfg.zoom, quality:1,
-        // 右旋 40° 对齐设计图倾角；中心上移到浮卡行，默认缩放下整条螺旋落在底部三卡之上
-        canvasTransform:'translate(-90px, -160px) rotate(40deg)',
+        zoom:cfg.zoom, quality:1, pixelRatioCap:1.5,
+        // 右旋 40° 对齐设计图倾角；中心置于首屏竖向中心，1.8×/2.0× 均不超出首屏裁切边界
+        canvasTransform:'translate(-90px, 0px) rotate(40deg)',
         // 浮粒散布半径收敛在首屏左区内，最大缩放时也不出现被裁切的散点
         overrides:{ ambDots:{sphere:44}, ambHelix:{sphere:40}, ambSquig:{sphere:48} },
         staticFrame:staticMode, pauseOffscreen:!staticMode,

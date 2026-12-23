@@ -14,7 +14,7 @@ export const DEFAULTS = {
   // 默认即用户调定观感（2026-12-22 截屏参数）：密度140% 大小1.25 光晕1.65 浮粒2 骨架1 缩放1.4 首屏浅灰紫/蓝青
   density: 1.4, size: 1.25, glow: 1.65, ambient: 2,
   palette: 'hero', baseAlpha: 1,
-  zoom: 1.4,
+  zoom: 1.8,
   bg: 'home',        // home=首页同色 | transparent=透明 | dark=深色
   sync: true,        // 预览台改动是否实时联动前台
   colors: {},

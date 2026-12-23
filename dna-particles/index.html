@@ -246,7 +246,7 @@
     <div class="grp">
       <h3>视角</h3>
       <div class="row"><div class="lab"><label for="rZoom">相机缩放</label><output id="oZoom">1.00×</output></div>
-        <input type="range" id="rZoom" min="0.45" max="1.6" step="0.05" value="1"></div>
+        <input type="range" id="rZoom" min="0.45" max="2" step="0.05" value="1.8"></div>
       <div class="btns">
         <button id="bReset" type="button">重置视角</button>
         <button id="bSeed" type="button">随机种子</button>
@@ -286,7 +286,7 @@ try {
     orbit:false, zoomWheel:true, pointer:true, forceMode:cfg.attract?'attract':'repel',
     autoRotate:cfg.rot && !reduced, speed:cfg.speed, density:cfg.density, size:cfg.size,
     glow:cfg.glow, ambient:cfg.ambient, force:cfg.force, zoom:cfg.zoom,
-    fit:'height', fitHeight:0.92, worldHeight:240, pauseOffscreen:false,
+    fit:'height', fitHeight:0.92, worldHeight:240, pauseOffscreen:true, pixelRatioCap:1.5,
   });
 } catch(e){ fail('当前环境不支持 WebGL，无法渲染粒子场景。'); throw e; }
 window.__dbg = helix;
