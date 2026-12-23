@@ -354,7 +354,8 @@ addEventListener('load',function(){if(!location.hash){window.scrollTo(0,0);}});<
   <section id="m-links" style="display:none;top:0;height:0;"></section>
 
   <!-- 模块：大标题全代码（含切换项）+ 新设计内容切图；标题→内容卡间距 40；JS 装配与纵向排布 -->
-  <!-- 模块集合与顺序誊自 Figma 首页 12001:184229（10 模块：无党建思政中心/专业群概况；职教出海实例大标题=实践基地） -->
+  <!-- 模块集合与顺序：专业群概况(新增 12011:184872)→专业建设→课程建设→数字教材→虚拟仿真→实践基地→虚拟展厅→教师档案袋→虚拟教研室→校企合作→AI能力中心 -->
+  <section id="m-gaikuang" data-mod="gaikuang"></section>
   <section id="m-zhuanye" data-mod="zhuanye"></section>
   <section id="m-kecheng" data-mod="kecheng"></section>
   <section id="m-shuzi" data-mod="shuzi"></section>
@@ -470,6 +471,7 @@ addEventListener('load',function(){if(!location.hash){window.scrollTo(0,0);}});<
   (function(){
     var GAP=40, MGAP=80, FIRST=1010;
     var MODS=[
+      {id:'m-gaikuang',t:'专业群概况',more:'pages/zhuanye.html',img:{src:'../切图/modules/mod-gaikuang.png?v=20261223c',w:1808,h:980.5,left:56}},
       {id:'m-zhuanye',t:'专业建设',tabs:['医疗器械工程技术专业','新材料与应用技术专业','康复工程技术专业','医疗器械经营与服务专业'],more:'pages/zhuanye.html',img:{src:'../切图/modules/mod-zhuanye.png?v=20261223b',w:1760,h:759.44,left:80}},
       {id:'m-kecheng',t:'课程建设',tabs:['全部课程','专业基础课','专业核心课','专业选修课'],more:'pages/kecheng.html',img:{src:'../切图/modules/mod-kecheng.png',w:1808,h:495,left:56}},
       {id:'m-shuzi',t:'数字教材',more:'pages/shuzi.html',img:{src:'../切图/modules/mod-shuzi.png',w:1820,h:560,left:50}},
